@@ -4274,7 +4274,7 @@ Usar exactamente esta estructura con emojis de sección:
             <div style="background:var(--surface2);border-radius:8px;padding:12px;margin-bottom:12px">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
                 <div style="color:var(--accent);font-weight:700;font-size:11px">3️⃣ Copys <span style="color:var(--muted);font-weight:400">(máx 100 chars cada uno)</span></div>
-                <button type="button" onclick="cvFcClaudePrompt()" style="background:#8b5cf6;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:11px;font-family:'DM Mono',monospace;font-weight:700;cursor:pointer" title="Copia al portapapeles un prompt listo para pegar en claude.ai">📋 Prompt para Claude</button>
+                <button type="button" onclick="cvFcClaudePrompt()" style="background:#8b5cf6;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:11px;font-family:'DM Mono',monospace;font-weight:700;cursor:pointer" title="Claude lee la landing y escribe los 5 copys (si falla, copia el prompt para claude.ai)">✨ Copys con Claude</button>
               </div>
               <div id="cv-fc-copys-list" style="display:flex;flex-direction:column;gap:6px"></div>
               <button type="button" onclick="cvFcAddCopyInput()" style="margin-top:8px;background:transparent;border:1px dashed var(--muted2);color:var(--muted2);padding:6px 12px;border-radius:6px;font-size:11px;font-family:'DM Mono',monospace;cursor:pointer">＋ Agregar copy</button>
@@ -8722,7 +8722,22 @@ function toggleBkPrompt(key){
   }
 }
 
+// Motor de texto de la app: primero Claude por la API (los US$200 mensuales
+// de créditos del plan Ultra, función claude-proxy) y, si falla o no hay
+// key, Gemini como antes. Para volver a solo Gemini:
+//   localStorage.setItem('bkdrop_llm_motor','gemini')
+function getBkMotor(){
+  try { return localStorage.getItem('bkdrop_llm_motor') || 'claude'; } catch(_) { return 'claude'; }
+}
+
 async function callGeminiProxy(prompt, onChunk){
+  if(getBkMotor() === 'claude'){
+    try {
+      return await callGeminiProxyStream({ prompt }, onChunk, 'claude-proxy');
+    } catch(e){
+      console.warn('[IA] Claude falló, sigo con Gemini:', e.message);
+    }
+  }
   return callGeminiProxyStream({ prompt }, onChunk);
 }
 
@@ -8814,8 +8829,8 @@ function showRateLimitPanel({ box, body, label, btn, btnLabel, seconds, retryFn,
   }
 }
 
-async function callGeminiProxyStream(payload, onChunk){
-  const resp = await fetch('/.netlify/functions/gemini-proxy', {
+async function callGeminiProxyStream(payload, onChunk, endpoint){
+  const resp = await fetch('/.netlify/functions/' + (endpoint || 'gemini-proxy'), {
     method: 'POST',
     headers: {'Content-Type':'application/json'},
     body: JSON.stringify(payload)
@@ -8899,13 +8914,14 @@ function ejecutarMaster(){
   const ia = getBkIa();
   const iaName = BK_IA_NAMES[ia];
 
-  // Con Gemini: flujo en 2 etapas. Primero pedimos SOLO los 5 ángulos
-  // (rápido), luego cuando el usuario clickee uno, se dispara el master
-  // completo focalizado en ese ángulo. Para Claude/ChatGPT seguimos con
-  // el master completo (el usuario copia/pega manual).
-  const text = fillBkPrompt(ia === 'gemini' ? 'angulos' : 'master');
+  // Con Gemini o Claude (los dos van por la API dentro de la app): flujo en
+  // 2 etapas. Primero pedimos SOLO los 5 ángulos (rápido), luego cuando el
+  // usuario clickee uno, se dispara el master completo focalizado en ese
+  // ángulo. ChatGPT sigue con el master completo (copia/pega manual).
+  const porApi = ia === 'gemini' || ia === 'claude';
+  const text = fillBkPrompt(porApi ? 'angulos' : 'master');
 
-  if(ia === 'gemini'){
+  if(porApi){
     ejecutarMasterApi(text);
     return;
   }
@@ -8927,7 +8943,7 @@ async function ejecutarMasterApi(prompt){
   const btn = document.getElementById('bk-btn-ejecutar');
   const respEl = document.getElementById('bkv-respuesta');
   const res = document.getElementById('bk-extract-result');
-  if(btn){ btn.innerHTML = '<span class="bk-spinner"></span>Generando con Gemini…'; btn.disabled = true; }
+  if(btn){ btn.innerHTML = '<span class="bk-spinner"></span>Generando con ' + (getBkMotor() === 'claude' ? 'Claude' : 'Gemini') + '…'; btn.disabled = true; }
   if(res){ res.classList.remove('success','warn'); res.textContent = ''; }
   try{
     const text = await callGeminiProxy(prompt);
@@ -8965,7 +8981,7 @@ async function ejecutarMasterApi(prompt){
       if(link) link.onclick = (e)=>{ e.preventDefault(); if(cancelled) return; cancelled = true; clearInterval(tick); resetRlAutoRetries(); ejecutarMasterApi(prompt); };
       return;
     }
-    if(res){ res.textContent = '⚠️ Error con Gemini: '+err.message; res.classList.add('warn'); }
+    if(res){ res.textContent = '⚠️ Error con la IA: '+err.message; res.classList.add('warn'); }
     if(btn){ btn.textContent = '⚠️ Error — reintenta'; }
   } finally {
     if(btn && !btn.disabled){ btn.disabled = false; }
@@ -8979,11 +8995,11 @@ function ejecutarBkPrompt(key){
   const ia = getBkIa();
   const iaName = BK_IA_NAMES[ia];
 
-  if(ia === 'gemini'){
+  if(ia === 'gemini' || ia === 'claude'){
     ejecutarBkPromptApi(key, text);
     return;
   }
-  // Claude / ChatGPT: flujo manual
+  // ChatGPT: flujo manual
   navigator.clipboard.writeText(text).then(()=>{
     window.open(BK_IA_URLS[ia], '_blank');
     const btn = document.getElementById('bk-copy-'+key);
@@ -13522,8 +13538,9 @@ async function ejecutarBkPromptApi(key, prompt){
   const label = document.getElementById('bk-output-label-'+key);
   if(btn){ btn.innerHTML = '<span class="bk-spinner"></span>Generando…'; btn.disabled = true; }
   if(box){ box.classList.add('open','loading'); box.classList.remove('error'); }
-  if(body){ body.textContent = 'Esperando respuesta de Gemini...'; }
-  if(label){ label.textContent = 'Respuesta de Gemini'; }
+  const motorNombre = getBkMotor() === 'claude' ? 'Claude' : 'Gemini';
+  if(body){ body.textContent = 'Esperando respuesta de ' + motorNombre + '...'; }
+  if(label){ label.textContent = 'Respuesta de ' + motorNombre; }
   try{
     let firstChunk = true;
     const text = await callGeminiProxy(prompt, (partial)=>{
@@ -16003,9 +16020,10 @@ async function seleccionarAngulo(idx){
   const titulo = a.nicho || a.angulo || 'ángulo';
   const ia = getBkIa();
 
-  // 3a) Si IA = Gemini: desarrollar el master COMPLETO focalizado en
-  //     este ángulo, luego auto-disparar Imágenes (y Copys).
-  if(ia === 'gemini'){
+  // 3a) Si IA = Gemini o Claude (por API): desarrollar el master COMPLETO
+  //     focalizado en este ángulo, luego auto-disparar Imágenes (y Copys).
+  const porApi = ia === 'gemini' || ia === 'claude';
+  if(porApi){
     const v = getBkVars();
     if(!v.producto){
       showToast('Falta el link/descripción del producto', '⚠️', 'warn');
@@ -16059,13 +16077,13 @@ async function seleccionarAngulo(idx){
   //    con el rate limit de 10 RPM del plan gratuito de Gemini).
   //    Si IA != Gemini, son flujos manuales (clipboard) y no necesitan
   //    espaciado.
-  if(ia === 'gemini'){
+  if(porApi){
     await new Promise(r => setTimeout(r, 6000));
   } else {
     await new Promise(r => setTimeout(r, 300));
   }
   ejecutarBkPrompt('imagenes');
-  if(ia === 'gemini'){
+  if(porApi){
     await new Promise(r => setTimeout(r, 6000));
   } else {
     await new Promise(r => setTimeout(r, 700));
@@ -18912,6 +18930,14 @@ function renderVideosProdList(){
 // tenant por defecto en el resto de la app.
 // Las carpetas sueltas no son productos y no llevan link.
 function vpUrlTienda(p){
+  // 27 nov 2026: una carpeta de BATCH se crea suelta (su doc se llama
+  // "suelta-<ts>"), asi que su handle NO es el del producto y el link salia
+  // roto. Si el doc trae landingUrl o landingHandle, mandan ellos.
+  if (p.landingUrl) return p.landingUrl;
+  if (p.landingHandle) {
+    const dom = /\(\s*GT\s*\)/i.test(String(p.title || '')) ? 'benkogt.com' : 'benkotienda.com';
+    return 'https://' + dom + '/products/' + p.landingHandle;
+  }
   if (p.loose) return null;
   const handle = p.handle || p.id;
   if (!handle) return null;
@@ -19891,10 +19917,46 @@ async function vpCreateLooseFolder(){
 
     const handle = 'suelta-' + Date.now();
     const db = firebase.firestore();
+    // 29 nov 2026: el doc de una carpeta suelta se llama "suelta-<ts>", asi que
+    // vpUrlTienda no tiene de donde sacar la landing y el boton Web daba 404.
+    // Eran 496 carpetas asi. Ahora se deduce el producto del nombre que se
+    // escribio ("2911 (CH) ZAPATERA 6 NIVELES TT NUEVO" -> la zapatera) y se
+    // guarda su handle. Si no hay un unico candidato claro NO se adivina: el
+    // campo queda vacio, igual que antes, y el link simplemente no aparece.
+    let landingHandle = null;
+    try {
+      const norm = (s) => String(s || '').toLowerCase().normalize('NFD')
+        .replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ')
+        .replace(/\s+/g, ' ').trim();
+      // fuera el MMDD, el pais y los sufijos de tanda, que no son del producto
+      const q = norm(name.replace(/^\d{4}\s*/, '').replace(/\((?:ch|gt|mx)\)/ig, '')
+        .replace(/\bbatch\s*\d+\b/ig, '').replace(/\btt nuevo\b/ig, '')
+        .replace(/\+?\s*bidcap/ig, '').replace(/\bescalado(?:\s*pro)?\b/ig, '')
+        .replace(/\bid\s*\d+\b/ig, ''));
+      const qw = new Set(q.split(' ').filter(Boolean));
+      if (qw.size) {
+        const jac = (setA, b) => {
+          const sb = new Set(norm(b).split(' ').filter(Boolean));
+          if (!sb.size) return 0;
+          let inter = 0; setA.forEach(w => { if (sb.has(w)) inter++; });
+          return inter / (setA.size + sb.size - inter);
+        };
+        const cands = (window._vpData?.products || [])
+          .filter(p => p && p.handle && !p.loose)
+          .map(p => ({ h: p.handle, sc: jac(qw, p.title || p.handle) }))
+          .sort((a, b) => b.sc - a.sc);
+        // se exige parecido alto Y ventaja clara sobre el segundo
+        if (cands[0] && cands[0].sc >= 0.62 && (!cands[1] || cands[0].sc - cands[1].sc >= 0.12)) {
+          landingHandle = cands[0].h;
+        }
+      }
+    } catch (_) { /* si falla, queda sin link como antes */ }
+
     await db.collection('bkdrop_drive_product_folders').doc(handle).set({
       handle,
       title: data.title || name,
       loose: true,
+      ...(landingHandle ? { landingHandle } : {}),
       productFolderId: data.productFolder?.id,
       brutosId:   data.brutosId,
       testeoId:   data.testeoId,
@@ -20951,6 +21013,11 @@ const LA_ESTADOS = {
   'buscando':      { txt: 'Buscando videos', color: '#B7791F' },
   'videos-listos': { txt: 'Videos descargados', color: '#2B5FB3' },
   'master-listo':  { txt: 'Angulo y textos listos', color: '#2E7D32' },
+  // La plantilla quedo escrita pero la landing NO esta publicada: falta
+  // precio, Releasit o activarla en la tienda. Antes esto se marcaba
+  // "aplicada" igual y quedaban landings en borrador sin que nada lo dijera
+  // (Ducha 69763 y Dados 129144 del 11 nov, Parche GT 16114 del 6 oct).
+  'plantilla-lista': { txt: 'Plantilla lista — falta publicarla', color: '#B7791F' },
   'aplicada':      { txt: 'Landing aplicada', color: '#2E7D32' },
 };
 
@@ -21216,7 +21283,10 @@ async function renderLandingAuto(){
       const cuando = p.createdAt && p.createdAt.toDate
         ? p.createdAt.toDate().toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
         : '';
-      const listo = p.estado === 'master-listo' || p.estado === 'aplicada';
+      // "plantilla-lista" tambien muestra el boton: es justo el estado en el
+      // que hay que volver a entrar para terminar de publicarla.
+      const listo = p.estado === 'master-listo' || p.estado === 'aplicada'
+                 || p.estado === 'plantilla-lista';
       return '<div style="background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">'
         + ((p.foto || p.fotoUrl) ? '<img src="' + esc(p.foto || p.fotoUrl) + '" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none">' : '')
         + '<div style="flex:1;min-width:200px">'
@@ -21237,6 +21307,8 @@ async function renderLandingAuto(){
               : (p.sinShopify
                   ? '<div style="font-size:10px;color:var(--muted);font-family:\'DM Mono\',monospace;margin-top:4px">📦 Todavía no está en Shopify: se crea solo al aplicar la landing.</div>'
                   : ''))
+        +   (p.faltaPublicar ? '<div style="font-size:10px;color:#C0392B;font-family:\'DM Mono\',monospace;margin-top:4px">⚠ La plantilla esta puesta pero la landing NO esta publicada — falta '
+              + esc(p.faltaPublicar) + '. Entrá con "Aplicar landing" y terminá en el panel de Precios + Releasit.</div>' : '')
         +   (p.sinFoto ? '<div style="font-size:10px;color:#B7791F;font-family:\'DM Mono\',monospace;margin-top:4px">📷 Creado sin foto: Dropi no deja bajar las suyas (pasa con TODO Guatemala). Subile una desde Shopify.</div>' : '')
         +   (p.precio ? '<div style="font-size:10px;color:var(--muted);font-family:\'DM Mono\',monospace;margin-top:4px">💲 '
               + bkPaisInfo(p.pais).simbolo + Number(p.precio).toLocaleString('es-CL')
@@ -21341,14 +21413,55 @@ async function laAplicarLanding(id){
     showToast('Aplicando la landing…', '🚀', 'info');
     const aplicada = await ejecutarAutoShrine();
     if (!aplicada) return;   // cancelado o fallo: el pedido queda como estaba
+    // ejecutarAutoShrine devuelve true cuando la PLANTILLA quedo escrita. El
+    // precio, Releasit y activar el producto son pasos posteriores y a mano
+    // (el panel "Precios + Releasit"), asi que marcar "aplicada" aca daba por
+    // publicada una landing que seguia en borrador. Se verifica contra Shopify
+    // antes de darla por lista.
+    const chequeo = await _laVerificarPublicada(p.shopifyId, p.pais);
     await firebase.firestore().collection(LA_COL).doc(id).update({
-      estado: 'aplicada',
+      estado: chequeo.ok ? 'aplicada' : 'plantilla-lista',
+      faltaPublicar: chequeo.ok ? null : chequeo.falta.join(' + '),
       updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
     });
+    if (!chequeo.ok) {
+      showToast('Plantilla lista, pero falta: ' + chequeo.falta.join(' + '), '⚠️', 'error');
+    }
     renderLandingAuto();
   } catch (e) {
     showToast('No se pudo aplicar: ' + (e.message || 'error'), '⚠️', 'error');
   }
+}
+
+// Mira si la landing quedo DE VERDAD publicada: el producto activo en la
+// tienda y con tramos de Releasit. Devuelve { ok, falta[] }.
+//
+// shopify-releasit-debug SI respeta el tenant (verificado el 14 nov 2026:
+// tenant=gt devuelve las 214 ofertas de Guatemala, no las 672 de Chile), asi
+// que el chequeo de los tramos vale para los tres paises.
+async function _laVerificarPublicada(shopifyId, pais){
+  const falta = [];
+  if (!shopifyId) return { ok: false, falta: ['no hay producto en Shopify'] };
+  const tenant = bkPaisInfo(pais).codigo;
+  try {
+    const r = await fetch('/.netlify/functions/shopify-products?tenant=' + tenant
+                          + '&id=' + encodeURIComponent(shopifyId));
+    const d = await r.json();
+    const prod = d.product || d;
+    if (!prod || !prod.id) falta.push('no pude leer el producto');
+    else if (prod.status !== 'active') falta.push('activar en la tienda');
+  } catch (_) {
+    falta.push('no pude leer el producto');
+  }
+  try {
+    const r2 = await fetch('/.netlify/functions/shopify-releasit-debug?tenant=' + tenant
+                           + '&product_id=' + encodeURIComponent(shopifyId));
+    const d2 = await r2.json();
+    if (!Number(d2.quantityOffersCount || 0)) falta.push('publicar Releasit');
+  } catch (_) {
+    falta.push('no pude leer Releasit');
+  }
+  return { ok: !falta.length, falta: falta };
 }
 
 // Crea el producto en Shopify con lo que devolvio la API de Dropi. Devuelve
@@ -25623,6 +25736,32 @@ REGLAS ESTRICTAS:
 
 Devuelveme SOLO los 5 copys numerados, uno por línea. Sin comentarios ni explicaciones.`;
   const statusEl = document.getElementById('cv-fc-copys-status');
+  // Primero se piden por la API de Claude (abre la landing con web_fetch y
+  // llena los 5 campos). Si falla, queda el flujo de antes: copiar el prompt
+  // y pegarlo en claude.ai.
+  if (getBkMotor() === 'claude') {
+    statusEl.textContent = '⏳ Claude está leyendo la landing y escribiendo los 5 copys…';
+    try {
+      const txt = await callGeminiProxyStream(
+        { prompt: prompt + '\n\nAbrí la landing con la herramienta web_fetch antes de escribir.', webFetch: true },
+        null, 'claude-proxy');
+      const copys = String(txt || '').split('\n')
+        .map(l => l.replace(/^\s*\d+\s*[\.\)\-:]\s*/, '').replace(/^["“]|["”]$/g, '').trim())
+        .filter(l => l.length > 0 && l.length <= 100)
+        .slice(0, 5);
+      if (copys.length >= 3) {
+        while (document.querySelectorAll('.cv-fc-copy-input').length < copys.length) cvFcAddCopyInput();
+        const inputs = document.querySelectorAll('.cv-fc-copy-input');
+        copys.forEach((c, i) => { inputs[i].value = c; });
+        if (typeof cvFcUpdateSummary === 'function') cvFcUpdateSummary();
+        statusEl.textContent = '✅ ' + copys.length + ' copys generados con Claude. Revisalos antes de crear la campaña.';
+        return;
+      }
+      console.warn('[copys] Claude devolvió algo que no se pudo separar:', txt);
+    } catch (e) {
+      console.warn('[copys] Claude falló, vuelvo al prompt manual:', e.message);
+    }
+  }
   try {
     await navigator.clipboard.writeText(prompt);
     statusEl.innerHTML = '✅ Prompt copiado al portapapeles. <a href="https://claude.ai/new" target="_blank" style="color:#8b5cf6;text-decoration:underline;font-weight:700">Abrí Claude</a> · pegá · trae los 5 copys y pegalos abajo (uno por textarea).';

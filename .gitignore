@@ -5,3 +5,6 @@ bookmarklet-min.js
 
 # Generado en build por build-sa-key.js — contiene GOOGLE_DRIVE_SA_KEY
 netlify/functions/_generated-sa.json
+
+# Dependencias de las funciones (Netlify las instala en el build)
+node_modules

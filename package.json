@@ -1,0 +1,7 @@
+{
+  "name": "bkdrop-site",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0"
+  }
+}
