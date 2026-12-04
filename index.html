@@ -18697,24 +18697,125 @@ function vpVideosDeTesteo(handle){
   return (contents.testeo || []).map(f => f.name).filter(Boolean);
 }
 
+// Cuentas donde se pueden subir las campanas. Editar aca cuando cambie alguna:
+// es la unica lista, el modal se arma sola a partir de esto.
+const VP_CUENTAS_ADS = [
+  { id: 'benkochile2', nombre: 'BENKO CHILE 2', plataforma: 'meta',   pais: 'chile', porDefecto: true  },
+  { id: 'benko2',      nombre: 'BENKO2',        plataforma: 'meta',   pais: 'chile', porDefecto: false },
+  { id: 'metagt',      nombre: 'META GT',       plataforma: 'meta',   pais: 'gt',    porDefecto: true  },
+  { id: 'minegro',     nombre: 'MI NEGRO OFICIAL', plataforma: 'tiktok', pais: 'ambos', porDefecto: true  },
+  { id: 'conting1',    nombre: 'CONTINGENCIA 1',   plataforma: 'tiktok', pais: 'ambos', porDefecto: false },
+];
+
+// Modal del pedido: elegir cuentas, batch y bidcap. Devuelve la eleccion o
+// null si cancela.
+function vpModalSubida(titulo, pais, videos){
+  return new Promise(resolve => {
+    const esDe = c => c.pais === 'ambos' || c.pais === pais;
+    const cuentas = VP_CUENTAS_ADS.filter(esDe);
+    const fila = c => `<label style="display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;cursor:pointer;font-size:12px;font-family:'DM Mono',monospace;color:var(--text)">
+        <input type="checkbox" data-cuenta="${c.id}" ${c.porDefecto ? 'checked' : ''} style="width:15px;height:15px;cursor:pointer">
+        ${esc(c.nombre)}</label>`;
+    const grupo = (plat, icono, label) => {
+      const ls = cuentas.filter(c => c.plataforma === plat);
+      if (!ls.length) return '';
+      return `<div style="flex:1;min-width:170px">
+          <div style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:1px;margin-bottom:4px">${icono} ${label}</div>
+          ${ls.map(fila).join('')}
+        </div>`;
+    };
+    const aviso = videos.length
+      ? `${videos.length} video(s) en "2 - Testeo"`
+      : '⚠️ Todavía no se ven videos en "2 - Testeo"';
+
+    const back = document.createElement('div');
+    back.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
+    back.innerHTML = `
+      <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;max-width:520px;width:100%;padding:20px 22px;display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow-y:auto">
+        <div>
+          <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:16px;color:var(--text)">📤 Subir campaña</div>
+          <div style="font-size:12px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:4px">${esc(titulo)}</div>
+          <div style="font-size:11px;color:${videos.length ? 'var(--muted)' : '#F59E0B'};font-family:'DM Mono',monospace;margin-top:4px">${esc(aviso)}</div>
+        </div>
+
+        <div>
+          <div style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">¿A qué cuentas?</div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap">${grupo('meta','🔵','META')}${grupo('tiktok','⚫','TIKTOK')}</div>
+          <input id="vp-otra-cuenta" placeholder="otra cuenta (opcional)" style="margin-top:8px;width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:11px;font-family:'DM Mono',monospace;padding:6px 10px;border-radius:6px;box-sizing:border-box">
+        </div>
+
+        <div style="display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:12px">
+          <div>
+            <div style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Tipo</div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-family:'DM Mono',monospace;color:var(--text);cursor:pointer;padding:3px 0">
+              <input type="radio" name="vp-tipo" value="testeo" checked style="cursor:pointer"> Testeo</label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-family:'DM Mono',monospace;color:var(--text);cursor:pointer;padding:3px 0">
+              <input type="radio" name="vp-tipo" value="batch" style="cursor:pointer"> BATCH</label>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Puja</div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-family:'DM Mono',monospace;color:var(--text);cursor:pointer;padding:3px 0">
+              <input type="checkbox" id="vp-bidcap" style="width:15px;height:15px;cursor:pointer"> BIDCAP</label>
+            <div id="vp-bidcap-nota" style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:2px"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--border);padding-top:12px">
+          <button id="vp-cancelar" style="background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:8px 16px;font-size:12px;font-family:'DM Mono',monospace;cursor:pointer">Cancelar</button>
+          <button id="vp-mandar" style="background:var(--accent);border:none;color:#111;border-radius:8px;padding:8px 18px;font-size:12px;font-family:'DM Mono',monospace;cursor:pointer;font-weight:800">📤 Mandar orden</button>
+        </div>
+      </div>`;
+    document.body.appendChild(back);
+
+    const bid  = back.querySelector('#vp-bidcap');
+    const nota = back.querySelector('#vp-bidcap-nota');
+    // Un BATCH va SOLO con bidcap: no se abre campaña normal (regla de Benjamín).
+    const sincronizarTipo = () => {
+      const esBatch = back.querySelector('input[name="vp-tipo"]:checked').value === 'batch';
+      if (esBatch) { bid.checked = true; bid.disabled = true;  nota.textContent = 'un BATCH va solo con BIDCAP'; }
+      else         { bid.disabled = false;                      nota.textContent = ''; }
+    };
+    back.querySelectorAll('input[name="vp-tipo"]').forEach(r => r.addEventListener('change', sincronizarTipo));
+    sincronizarTipo();
+
+    const cerrar = v => { back.remove(); resolve(v); };
+    back.querySelector('#vp-cancelar').onclick = () => cerrar(null);
+    back.onclick = e => { if (e.target === back) cerrar(null); };
+    back.querySelector('#vp-mandar').onclick = () => {
+      const elegidas = [...back.querySelectorAll('[data-cuenta]')].filter(i => i.checked)
+        .map(i => (VP_CUENTAS_ADS.find(c => c.id === i.dataset.cuenta) || {}).nombre).filter(Boolean);
+      const otra = (back.querySelector('#vp-otra-cuenta').value || '').trim();
+      if (otra) elegidas.push(otra);
+      if (!elegidas.length) { alert('Elegí al menos una cuenta.'); return; }
+      cerrar({
+        cuentas: elegidas,
+        tipo: back.querySelector('input[name="vp-tipo"]:checked').value,
+        bidcap: bid.checked,
+      });
+    };
+  });
+}
+
 async function vpPedirSubidaCampana(handle){
   const p = (window._vpData.products || []).find(x => (x.handle || x.id) === handle);
   if (!p) return;
   const titulo = p.title || handle;
   const videos = vpVideosDeTesteo(handle);
-  const aviso = videos.length
-    ? `Pedir que suban la campaña de:\n\n${titulo}\n\n${videos.length} video(s) en 2 - Testeo.`
-    : `Pedir que suban la campaña de:\n\n${titulo}\n\n⚠️ Ojo: todavía no se ven videos en "2 - Testeo".`;
-  if (!confirm(aviso)) return;
   const esGT = /\(\s*GT\s*\)/i.test(String(titulo));
+  const pais = esGT ? 'gt' : 'chile';
+  const eleccion = await vpModalSubida(titulo, pais, videos);
+  if (!eleccion) return;
   const orden = {
     handle,
     titulo,
-    pais: esGT ? 'gt' : 'chile',
+    pais,
     landingUrl: vpUrlTienda(p) || '',
     driveUrl: p.productFolderId ? ('https://drive.google.com/drive/folders/' + p.productFolderId) : '',
     testeoId: p.testeoId || '',
     videos,
+    cuentas: eleccion.cuentas,
+    tipo: eleccion.tipo,
+    bidcap: eleccion.bidcap,
     estado: 'pedido',
     pedidaEn: new Date().toISOString(),
     creadoPor: (typeof currentUser !== 'undefined' ? currentUser : '') || '',
@@ -18725,7 +18826,7 @@ async function vpPedirSubidaCampana(handle){
     window._vpData.ordenesCampana = window._vpData.ordenesCampana || {};
     window._vpData.ordenesCampana[handle] = orden;
     vpRefrescarTarjeta(handle);
-    showToast('📤 Orden enviada: ' + titulo, '📤', 'success');
+    showToast('📤 Orden enviada a ' + eleccion.cuentas.join(' + '), '📤', 'success');
   } catch (e) {
     showToast('No pude mandar la orden: ' + (e.message || '?'), '⚠️', 'error');
   }
