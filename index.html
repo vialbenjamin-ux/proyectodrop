@@ -1487,19 +1487,9 @@
     🎞️ Videos
   </button>
 
-  <div class="nav-group" data-group="manager">
-    <button class="tab-group-btn" onclick="toggleNavGroup('manager', event)">
-      📤 Manager <span class="ng-arrow">▾</span>
-    </button>
-    <div class="nav-dropdown">
-      <button class="tab-btn ng-item" data-section="manager" onclick="switchSection('manager')">
-        📤 Subir a Manager
-      </button>
-      <button class="tab-btn ng-item" data-section="campanias" onclick="switchSection('campanias')">
-        📆 Ads Calendar
-      </button>
-    </div>
-  </div>
+  <button class="tab-btn ng-standalone" data-section="campanias" onclick="switchSection('campanias')">
+    📆 Ads Calendar
+  </button>
 
   <button class="tab-btn ng-standalone ng-cta" data-section="landing-auto" onclick="switchSection('landing-auto')" style="border-color:#60A5FA;background:#1D4ED8;color:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.22),0 3px 10px rgba(29,78,216,.45)">
     🛰️ Landing Auto
@@ -1522,29 +1512,6 @@
   <button class="tab-btn ng-standalone ng-cta" data-section="benstocky" onclick="switchSection('benstocky')" style="border-color:#EA580C;background:#C2410C;color:#fff;box-shadow:0 2px 6px rgba(234,88,12,.35)">
     📈 BENSTOCKY
   </button>
-
-  <div class="nav-group" data-group="operacion">
-    <button class="tab-group-btn" onclick="toggleNavGroup('operacion', event)">
-      📦 Operación <span class="ng-arrow">▾</span>
-    </button>
-    <div class="nav-dropdown">
-      <button class="tab-btn ng-item" data-section="productos" onclick="switchSection('productos')">
-        📦 Productos <span class="badge" id="badge-productos" style="display:none">0</span>
-      </button>
-      <button class="tab-btn ng-item" data-section="pendientes" onclick="switchSection('pendientes')">
-        📋 Pendientes <span class="badge" id="badge-pendientes" style="display:none">0</span>
-      </button>
-      <button class="tab-btn ng-item" data-section="archivo" onclick="switchSection('archivo')">
-        📁 Archivo <span class="badge" id="badge-archivo" style="display:none;background:var(--teal)">0</span>
-      </button>
-      <button class="tab-btn ng-item" data-section="calculadora" onclick="switchSection('calculadora')">
-        🧮 Calculadora
-      </button>
-      <button class="tab-btn ng-item" data-section="videos" onclick="switchSection('videos')">
-        🧠 BK Optimiza
-      </button>
-    </div>
-  </div>
 
   <div style="flex:1"></div>
 
@@ -1584,35 +1551,6 @@
 </div>
 
 <div id="content">
-  <div id="section-productos" class="section active">
-    <!-- DÍA ACTUAL -->
-    <div id="hoy-panel" style="margin-bottom:16px"></div>
-    <!-- RANKING MENSUAL -->
-    <div id="ranking-panel"></div>
-    <!-- META SEMANAL PROGRESS -->
-    <div id="priority-panel" style="display:none"></div>
-    <!-- FILA 1: viñetas por responsable -->
-    <div id="owner-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center"></div>
-    <!-- FILA 2: filtros de importancia + botones -->
-    <div class="filter-row" style="margin-bottom:16px">
-      <div class="filter-group" id="prod-filters"></div>
-      <div style="display:flex;gap:8px;align-items:center">
-        <button id="bypass-btn" onclick="toggleWorkOrderBypass()" title="Desbloquea todas las tarjetas (modo admin, requiere clave). Para cambios urgentes." style="background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:7px 12px;border-radius:8px;font-size:11px;font-family:'DM Mono',monospace;cursor:pointer">🔑 Bypass orden</button>
-        <button id="bulk-mode-btn" onclick="toggleBulkMode()">☑ Selección múltiple</button>
-        <button class="btn-primary" onclick="openModal('producto')">+ Producto</button>
-      </div>
-    </div>
-    <!-- BARRA BULK -->
-    <div id="bulk-bar">
-      <span id="bulk-count">0 seleccionados</span>
-      <input id="bulk-owner-input" placeholder="Nombre del responsable..." maxlength="40">
-      <button class="bulk-btn" onclick="applyBulkOwner()">✓ Asignar</button>
-      <button class="bulk-btn" onclick="clearBulkSelection()">☐ Deseleccionar todo</button>
-      <button class="bulk-btn cancel" onclick="toggleBulkMode()">✕ Cancelar</button>
-    </div>
-    <div id="pipeline-bar"></div>
-    <div id="prod-cards"></div>
-  </div>
 
   <div id="section-proveedores" class="section">
     <div class="filter-row">
@@ -1623,30 +1561,7 @@
   </div>
 
 
-  <div id="section-pendientes" class="section">
-    <div class="filter-row">
-      <div class="filter-group" id="todo-filters"></div>
-      <button class="btn-primary" onclick="openModal('pendiente')">+ Pendiente</button>
-    </div>
-    <div class="todo-list" id="todo-list"></div>
-  </div>
 
-  <div id="section-videos" class="section">
-    <div style="max-width:700px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:10px">
-        <div>
-          <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:20px;color:var(--text);margin-bottom:3px">Tutorial BK</div>
-          <div style="font-size:11px;color:var(--muted)">Links de videos explicativos para el equipo</div>
-        </div>
-      </div>
-      <!-- Nueva temática -->
-      <div class="new-tematica-form" id="v-new-tema-bar" style="margin-top:14px">
-        <input id="v-new-tema" placeholder="Nueva temática (ej: Ads, Operaciones...)">
-        <button class="new-tematica-btn" onclick="addVideoTema()">+ Temática</button>
-      </div>
-      <div id="videos-temas"></div>
-    </div>
-  </div>
 
   <div id="section-prompts" class="section">
     <div style="max-width:980px">
@@ -2288,7 +2203,7 @@
   </div>
 
 
-  <div id="section-reportes" class="section">
+  <div id="section-reportes" class="section active">
     <div style="max-width:1100px;margin:0 auto">
 
       <!-- Selector de tenant (Chile / GT) -->
@@ -3514,22 +3429,6 @@
     </div>
   </div>
 
-  <div id="section-archivo" class="section">
-    <div class="filter-row">
-      <div style="display:flex;align-items:center;gap:10px;flex:1;flex-wrap:wrap">
-        <div style="font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">✅ Productos terminados</div>
-        <div style="position:relative;flex:1;max-width:320px">
-          <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted2);font-size:13px">🔍</span>
-          <input id="archivo-search" placeholder="Buscar producto archivado..." oninput="renderArchivo()"
-            style="width:100%;background:var(--surface);border:1.5px solid var(--border);color:var(--text);padding:7px 12px 7px 30px;border-radius:20px;font-size:12px;font-family:'DM Mono',monospace;outline:none"
-            onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border)'">
-        </div>
-        <span id="archivo-count" style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace"></span>
-      </div>
-      <button class="btn-primary" style="background:var(--teal);box-shadow:none" onclick="exportCSV()">⬇ Exportar CSV</button>
-    </div>
-    <div class="cards-grid" id="archivo-cards"></div>
-  </div>
 
   <!-- ── VIDEOS POR PRODUCTO (Drive) ──────────────────────────── -->
   <div id="section-videos-prod" class="section">
@@ -3598,7 +3497,7 @@
       <div style="margin:28px 0 18px">
         <h2 style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:22px;margin:0 0 4px">🎞️ Videos por producto</h2>
         <div style="font-size:12px;color:var(--muted);line-height:1.5">
-          Estructura: cada producto con landing aplicada tiene 3 carpetas en Drive (<strong>1 - Brutos</strong>, <strong>2 - Testeo</strong>, <strong>3 - Escalado</strong>).
+          Estructura: cada producto con landing aplicada tiene 2 carpetas en Drive (<strong>1 - Brutos</strong> y <strong>2 - Testeo</strong>).
           En Testeo, asigná un ranking del 1 al 7 (7 = ultra ganador) para saber cuál escalar.
         </div>
       </div>
@@ -3618,7 +3517,6 @@
         <button class="vp-status-filter active" data-status-filter="all"          onclick="setVpStatusFilter('all', event)"          style="background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:14px;padding:4px 12px;font-size:10px;font-family:'DM Mono',monospace;cursor:pointer">📋 TODOS</button>
         <button class="vp-status-filter"        data-status-filter="not_started"  onclick="setVpStatusFilter('not_started', event)"  style="background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:14px;padding:4px 12px;font-size:10px;font-family:'DM Mono',monospace;cursor:pointer">⚪ NO EMPEZADO</button>
         <button class="vp-status-filter"        data-status-filter="testing"      onclick="setVpStatusFilter('testing', event)"      style="background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:14px;padding:4px 12px;font-size:10px;font-family:'DM Mono',monospace;cursor:pointer">🟣 VIDEOS TESTEOS</button>
-        <button class="vp-status-filter"        data-status-filter="scaling"      onclick="setVpStatusFilter('scaling', event)"      style="background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:14px;padding:4px 12px;font-size:10px;font-family:'DM Mono',monospace;cursor:pointer">🔵 VIDEOS ESCALADOS</button>
         <button class="vp-status-filter"        data-status-filter="task_done"    onclick="setVpStatusFilter('task_done', event)"    style="background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:14px;padding:4px 12px;font-size:10px;font-family:'DM Mono',monospace;cursor:pointer">✅ TAREA TERMINADA</button>
         <span id="vp-status-filter-count" style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;margin-left:auto"></span>
       </div>
@@ -3651,7 +3549,7 @@
       <!-- Panel para crear carpeta suelta (oculto por default) -->
       <div id="vp-loose-panel" style="display:none;background:var(--surface);border:2px solid #8B5CF6;border-radius:12px;padding:14px;margin-bottom:14px">
         <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;color:#8B5CF6;margin-bottom:6px">📂 Crear carpeta suelta</div>
-        <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:10px">Crea una carpeta nueva en Drive con sus 3 subcarpetas (<strong>1 - Brutos</strong>, <strong>2 - Testeo</strong>, <strong>3 - Escalado</strong>) sin ligarla a un producto de Shopify. Aparece en la lista como una tarjeta más.</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:10px">Crea una carpeta nueva en Drive con sus subcarpetas (<strong>1 - Brutos</strong> y <strong>2 - Testeo</strong>) sin ligarla a un producto de Shopify. Aparece en la lista como una tarjeta más.</div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <input type="text" id="vp-loose-name" placeholder="Nombre de la carpeta…" style="flex:1;min-width:220px;padding:8px 10px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:6px;font-size:12px;font-family:'DM Mono',monospace" onkeydown="if(event.key==='Enter') vpCreateLooseFolder()">
           <button onclick="vpCreateLooseFolder()" id="vp-loose-create-btn" style="background:#8B5CF6;color:#fff;border:none;border-radius:6px;padding:8px 14px;font-size:11px;font-family:'DM Mono',monospace;cursor:pointer;font-weight:700">+ Crear</button>
@@ -3661,19 +3559,6 @@
 
       <div id="vp-status" style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:10px"></div>
       <div id="vp-list" style="display:flex;flex-direction:column;gap:12px"></div>
-    </div>
-  </div>
-
-  <!-- ── MANAGER — cola de videos listos para subir a ads ──────────────────── -->
-  <div id="section-manager" class="section">
-    <div style="max-width:1100px;margin:0 auto">
-      <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap">
-        <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:22px;color:var(--text)">📤 MANAGER</div>
-        <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace">Videos que el editor marcó listos · pendientes de subir a ads</div>
-        <span style="flex:1"></span>
-        <button onclick="initVideosProd(true).then(()=>renderAdsQueue())" title="Vuelve a cargar desde Firestore" style="background:var(--surface2);border:1.5px solid var(--border);color:var(--text);border-radius:8px;padding:7px 14px;font-size:11px;font-family:'DM Mono',monospace;cursor:pointer">🔄 Recargar</button>
-      </div>
-      <div id="ads-queue-list"></div>
 
       <!-- Prompt separado: Generador de copys Meta Ads + TikTok Ads (in-app con Gemini) -->
       <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:18px 20px;margin-top:22px;display:flex;flex-direction:column;gap:12px">
@@ -3765,6 +3650,7 @@ Usar exactamente esta estructura con emojis de sección:
       </div>
     </div>
   </div>
+
 
   <!-- ═══════════════════════════════════════════════════════════════
        SECCION DROPITEA - SOP Chatea+Dropi combinado
@@ -4425,159 +4311,6 @@ Usar exactamente esta estructura con emojis de sección:
     </div>
   </div><!-- fin section-campanas -->
 
-  <div id="section-calculadora" class="section">
-    <div style="max-width:620px;margin:0 auto">
-
-      <div style="margin-bottom:18px">
-        <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:20px;color:var(--text);margin-bottom:4px">Calculadoras</div>
-      </div>
-
-      <!-- SUB-TABS -->
-      <div class="report-subtabs">
-        <button class="report-subtab active" data-calctab="cod" onclick="switchCalcTab('cod')">🧮 Precio mínimo + BEROAS</button>
-        <button class="report-subtab" data-calctab="precios" onclick="switchCalcTab('precios')">💡 Sugerir precio nuevo</button>
-      </div>
-
-      <div id="calc-tab-cod">
-      <div style="margin-bottom:20px">
-        <div style="font-size:11px;color:var(--muted);letter-spacing:.5px">Precio mínimo sugerido + BEROAS para tus campañas</div>
-      </div>
-
-      <!-- INPUTS -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
-        <div class="calc-field">
-          <label>Costo unitario del producto *</label>
-          <div class="calc-input-wrap"><span class="calc-prefix">$</span><input id="c-unit" type="number" value="5000" oninput="calcPrices()"></div>
-        </div>
-        <div class="calc-field">
-          <label>CPA límite manual (nunca superar)</label>
-          <div class="calc-input-wrap"><span class="calc-prefix">$</span><input id="c-compra" type="number" value="5000" oninput="calcPrices()"></div>
-        </div>
-        <div class="calc-field">
-          <label>Costo de envío promedio</label>
-          <div class="calc-input-wrap"><span class="calc-prefix">$</span><input id="c-envio" type="number" value="8000" oninput="calcPrices()"></div>
-        </div>
-        <div class="calc-field">
-          <label>Precio de venta (para BEROAS)</label>
-          <div class="calc-input-wrap"><span class="calc-prefix">$</span><input id="c-venta" type="number" value="29900" oninput="calcPrices()"></div>
-        </div>
-        <div class="calc-field">
-          <label>Tasa de confirmación (%)</label>
-          <div class="calc-input-wrap"><input id="c-conf" type="number" value="70" min="1" max="100" oninput="calcPrices()"><span class="calc-suffix">%</span></div>
-        </div>
-        <div class="calc-field">
-          <label>Tasa de entrega (%)</label>
-          <div class="calc-input-wrap"><input id="c-entrega" type="number" value="70" min="1" max="100" oninput="calcPrices()"><span class="calc-suffix">%</span></div>
-        </div>
-      </div>
-
-      <!-- RESULTADO PRECIO MÍNIMO -->
-      <div class="calc-result-box" style="background:var(--accent-soft);border:1.5px solid var(--accent);">
-        <div class="calc-result-label" style="color:var(--accent)">Precio mínimo sugerido</div>
-        <div id="precio-min" class="calc-big" style="color:var(--accent)">$0</div>
-        <div class="calc-sub">Redondeado al múltiplo de 100 más cercano</div>
-      </div>
-
-      <!-- RESULTADO BEROAS -->
-      <div class="calc-result-box" style="background:var(--yellow-soft);border:1.5px solid var(--yellow);">
-        <div class="calc-result-label" style="color:var(--yellow)">BEROAS — Break Even ROAS</div>
-        <div class="beroas-grid">
-          <div>
-            <div class="beroas-item-label">Ingreso real</div>
-            <div id="ingreso-real" class="beroas-item-val">$0</div>
-          </div>
-          <div>
-            <div class="beroas-item-label">Costo real</div>
-            <div id="costo-real" class="beroas-item-val">$0</div>
-          </div>
-          <div>
-            <div class="beroas-item-label">CPA máximo</div>
-            <div id="cpa-max" class="beroas-item-val">$0</div>
-          </div>
-        </div>
-        <div class="beroas-divider"></div>
-        <div class="beroas-item-label">BEROAS</div>
-        <div id="beroas-val" class="calc-big" style="color:var(--yellow)">0.00x</div>
-        <div class="calc-sub">≥ 3x excelente · ≥ 2x aceptable · &lt; 2x revisar precios</div>
-      </div>
-
-      <!-- ROAS 10% PROFIT -->
-      <div class="calc-result-box" style="background:var(--teal-soft);border:1.5px solid var(--teal);">
-        <div class="calc-result-label" style="color:var(--teal)">ROAS mínimo con 10% profit</div>
-        <div class="beroas-grid">
-          <div>
-            <div class="beroas-item-label">Profit objetivo</div>
-            <div id="profit-objetivo" class="beroas-item-val">$0</div>
-          </div>
-          <div>
-            <div class="beroas-item-label">CPA límite</div>
-            <div id="cpa-limite" class="beroas-item-val">$0</div>
-          </div>
-          <div>
-            <div class="beroas-item-label">Ad spend máx.</div>
-            <div id="adspend-max" class="beroas-item-val">$0</div>
-          </div>
-        </div>
-        <div class="beroas-divider"></div>
-        <div class="beroas-item-label">ROAS límite (10% profit)</div>
-        <div id="roas-profit-val" class="calc-big" style="color:var(--teal)">0.00x</div>
-        <div class="calc-sub" id="roas-profit-sub">Si tu ROAS real es mayor a este número, tienes al menos 10% de profit</div>
-        <div id="roas-profit-alert" style="font-size:12px;margin-top:8px;font-family:'DM Mono',monospace;line-height:1.5"></div>
-      </div>
-
-      <!-- FÓRMULAS -->
-      <details style="border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-top:6px">
-        <summary style="font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);cursor:pointer">Ver fórmulas utilizadas</summary>
-        <div style="margin-top:12px;font-size:11px;color:var(--muted);line-height:2;font-style:italic">
-          <b style="color:var(--text)">Precio Mínimo:</b><br>
-          Precio Mínimo = Costo Unitario + (Costo Compra / (Tasa Confirmación × Tasa Entrega)) + (Costo Envío / Tasa Entrega)<br><br>
-          <b style="color:var(--text)">BEROAS:</b><br>
-          Ingreso Real = Precio Venta × Tasa Confirmación × Tasa Entrega<br>
-          Costo Real = (Costo Producto × Tasa Conf × Tasa Entrega) + (Costo Envío × Tasa Conf)<br>
-          CPA Máximo = Ingreso Real − Costo Real<br>
-          BEROAS = Precio Venta / CPA Máximo
-        </div>
-      </details>
-      </div><!-- /#calc-tab-cod -->
-
-      <div id="calc-tab-precios" style="display:none">
-        <div style="margin-bottom:20px">
-          <div style="font-size:11px;color:var(--muted);letter-spacing:.5px">Sugerencia de precio para productos nuevos basada en tu historial de Shopify (últimos 30 días)</div>
-        </div>
-
-        <!-- Loading -->
-        <div id="precios-loading" style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:24px;text-align:center;color:var(--muted2);font-size:12px">Cargando datos de Shopify…</div>
-
-        <!-- Error -->
-        <div id="precios-error" style="display:none;background:var(--surface);border:1.5px solid var(--peach);border-radius:14px;padding:18px;color:var(--peach);font-size:12px;margin-bottom:14px"></div>
-
-        <!-- Form (oculto hasta que cargue) -->
-        <div id="precios-form" style="display:none">
-          <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px">
-            <label style="display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:600">Costo del producto (CLP)</label>
-            <div style="display:flex;align-items:center;gap:8px">
-              <span style="font-family:'Montserrat',sans-serif;font-size:24px;color:var(--muted2)">$</span>
-              <input type="number" id="precios-input-cost" inputmode="numeric" placeholder="4500"
-                style="flex:1;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-size:20px;font-family:'Montserrat',sans-serif;font-weight:700;color:var(--text);outline:none"
-                oninput="renderPreciosOutput()"
-                onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
-            </div>
-          </div>
-
-          <!-- Resultado -->
-          <div id="precios-output" style="display:none;background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:22px;margin-bottom:14px">
-            <div id="precios-tipo" style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:14px"></div>
-            <div id="precios-rows"></div>
-            <div id="precios-warning" style="display:none;margin-top:14px;padding:10px 12px;background:var(--surface2);border-radius:8px;font-size:11px;color:var(--peach);line-height:1.5"></div>
-          </div>
-
-          <!-- Meta -->
-          <div id="precios-meta" style="font-size:10px;color:var(--muted2);letter-spacing:.3px;line-height:1.6;padding:0 4px"></div>
-        </div>
-      </div><!-- /#calc-tab-precios -->
-
-    </div>
-  </div>
 </div>
 
 
@@ -4868,19 +4601,7 @@ function switchSection(s, silent){
     const has = g.querySelector('.tab-btn.active');
     g.classList.toggle('has-active', !!has);
   });
-  if(s==='videos') renderVideos();
   if(s==='videos-prod') initVideosProd();
-  if(s==='manager'){
-    // MANAGER usa los mismos datos de _vpData (rankings + products). Si ya hay
-    // algo cargado se pinta al toque para no dejar la pantalla en blanco, pero
-    // SIEMPRE se refresca contra Firestore: antes, entrar a la seccion con la
-    // pestaña abierta mostraba la foto vieja y los videos que el editor acababa
-    // de marcar listos no aparecian hasta apretar Recargar o refrescar la web.
-    if (window._vpData && window._vpData.products && window._vpData.products.length) {
-      renderAdsQueue();
-    }
-    initVideosProd().then(() => renderAdsQueue()).catch(() => {});
-  }
   if(s==='calendario') renderCalendar();
   if(s==='prompts'){ renderPrompts(); loadBkVars(); }
   if(s==='reportes') initReportes();
@@ -7195,6 +6916,8 @@ function render(){ renderHoyPanel(); renderRanking(); renderPriorityPanel(); ren
 
 function renderHoyPanel(){
   const panel = document.getElementById('hoy-panel');
+  // La seccion Operacion se quito el 4 dic 2026: si su contenedor no esta, no hay nada que pintar.
+  if (!panel) return;
   if(!panel) return;
   // Solo admin (Benjamin) ve el panel de actividad actual
   if(currentUser !== ADMIN_USER){ panel.style.display = 'none'; return; }
@@ -7350,6 +7073,7 @@ let bulkMode = false;
 let bulkSelected = new Set();
 
 function toggleBulkMode(){
+  if (!document.getElementById('prod-cards')) return;
   bulkMode = !bulkMode;
   bulkSelected.clear();
   const btn = document.getElementById('bulk-mode-btn');
@@ -7409,6 +7133,9 @@ function applyBulkOwner(){
 }
 
 function renderProducts(){
+  // La seccion Operacion se quito el 4 dic 2026: sin su contenedor no hay nada
+  // que pintar y todos los getElementById de abajo devolverian null.
+  if (!document.getElementById('prod-cards')) return;
   const activeProd = state.products.filter(p=>!(p.stages||{}).done);
 
   // Refresca el estado visual del botón de bypass según _workOrderBypass.
@@ -7524,6 +7251,8 @@ function renderProducts(){
 
   // ── CARDS ────────────────────────────────────────────────────────────────────
   const grid = document.getElementById('prod-cards');
+  // La seccion Operacion se quito el 4 dic 2026: si su contenedor no esta, no hay nada que pintar.
+  if (!grid) return;
   grid.innerHTML='';
   grid.className='cards-grid';
 
@@ -7808,6 +7537,8 @@ document.addEventListener('keydown', e=>{
 
 function renderVideos(){
   const container = document.getElementById('videos-temas');
+  // La seccion Operacion se quito el 4 dic 2026: si su contenedor no esta, no hay nada que pintar.
+  if (!container) return;
   if(!container) return;
   const temas = state.videoTemas || [];
   // Ocultar barra nueva temática si no es admin
@@ -16481,7 +16212,10 @@ function renderPriorityPanel(){
 }
 
 function renderTodos(){
-  const fg=document.getElementById('todo-filters'); fg.innerHTML='';
+  const fg=document.getElementById('todo-filters');
+  // Seccion Operacion quitada el 4 dic 2026: sin contenedor no hay nada que pintar.
+  if (!fg) return;
+  fg.innerHTML='';
   [{id:'all',label:`Todos (${state.todos.length})`},{id:'prioritario',label:'⭐ Prioritarios'},{id:'alta',label:'🔴 Alta'},{id:'media',label:'🟡 Media'},{id:'baja',label:'🟢 Baja'},{id:'done',label:'✓ Completados'}]
     .forEach(f=>{ fg.appendChild(btn(f.label, todoFilter===f.id, ()=>{todoFilter=f.id;render();})); });
 
@@ -16493,7 +16227,10 @@ function renderTodos(){
   else visible=state.todos.filter(t=>!t.done&&t.priority===todoFilter);
   visible=[...visible].sort((a,b)=>{ if(a.done!==b.done) return a.done?1:-1; return priOrder[a.priority]-priOrder[b.priority]; });
 
-  const list=document.getElementById('todo-list'); list.innerHTML='';
+  const list=document.getElementById('todo-list');
+  // La seccion Operacion se quito el 4 dic 2026: si su contenedor no esta, no hay nada que pintar.
+  if (!list) return;
+  list.innerHTML='';
   if(visible.length===0){ list.innerHTML=`<div class="empty"><div class="empty-icon">✅</div>${todoFilter==='all'?'No hay pendientes. ¡Todo en orden!':'Sin items en esta categoría.'}</div>`; return; }
 
   visible.forEach(t=>{
@@ -16620,6 +16357,8 @@ function esc(str){ return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&l
 
 function renderArchivo(){
   const grid = document.getElementById('archivo-cards');
+  // La seccion Operacion se quito el 4 dic 2026: si su contenedor no esta, no hay nada que pintar.
+  if (!grid) return;
   const searchEl = document.getElementById('archivo-search');
   const countEl = document.getElementById('archivo-count');
   grid.innerHTML='';
@@ -16722,6 +16461,7 @@ function exportCSV(){
 // ── CALCULADORA ───────────────────────────────────────────────────────────────
 
 function calcPrices(){
+  if (!document.getElementById('c-unit')) return;   // calculadora quitada con la seccion Operacion
   const unit    = parseFloat(document.getElementById('c-unit').value)   || 0;
   const compra  = parseFloat(document.getElementById('c-compra').value) || 0;
   const envio   = parseFloat(document.getElementById('c-envio').value)  || 0;
@@ -16755,6 +16495,7 @@ function calcPrices(){
 // ── CALCULADORA ───────────────────────────────────────────────────────────────
 
 function calcPrices(){
+  if (!document.getElementById('c-unit')) return;   // calculadora quitada con la seccion Operacion
   const unit    = parseFloat(document.getElementById('c-unit').value)    || 0;
   const compra  = parseFloat(document.getElementById('c-compra').value)  || 0;
   const envio   = parseFloat(document.getElementById('c-envio').value)   || 0;
@@ -16958,16 +16699,10 @@ function checkAuth(){
 // todos sin poder restringirse (le pasaba a manager/campanas/dropitea).
 // Mismo orden que el nav para que el panel de accesos se lea igual.
 const ALL_SECTIONS = [
-  {id:'productos',     label:'Productos'},
-  {id:'pendientes',    label:'Pendientes'},
-  {id:'archivo',       label:'Archivo'},
-  {id:'calculadora',   label:'Calculadora'},
   {id:'reportes',      label:'Reportes'},
   {id:'campanas',      label:'Campañas Vivo'},
   {id:'prompts',       label:'Creador de landing'},
-  {id:'videos',        label:'Tutorial BK'},
   {id:'videos-prod',   label:'Videos'},
-  {id:'manager',       label:'Manager'},
   {id:'campanias',     label:'Ads Calendar'},
   {id:'landing-auto',  label:'Landing Auto (prueba)'},
   {id:'guatemala',     label:'Guatemala'},
@@ -16987,7 +16722,7 @@ function getDefaultPerms(){ return ALL_SECTIONS.map(s=>s.id); }
 // pasan a ser restringibles, y los usuarios existentes —que no las tienen en
 // su lista— las perderian de golpe. Se las concedemos una sola vez para que
 // nada cambie de facto; despues el admin las quita a mano si quiere.
-const PERMS_SECCIONES_NUEVAS_V2 = ['manager', 'campanas', 'dropitea'];
+const PERMS_SECCIONES_NUEVAS_V2 = ['campanas', 'dropitea'];
 // v3: al separar la confirmacion de pedidos de GT en su propio permiso, quien
 // ya tenia 'guatemala' lo conserva. Sin esto perderian el acceso de golpe.
 let _permsV2Corrida = false;
@@ -17761,7 +17496,8 @@ async function initApp(){
   }
 
   render();
-  calcPrices();
+  // calcPrices() salio del arranque el 4 dic 2026: su calculadora vivia en la
+  // seccion Operacion, que se quito. Sin los inputs, leer .value reventaba initApp.
   checkAuth();
   // Iniciar polling de alertas de stock (5 min)
   startStockPolling();
@@ -18438,6 +18174,7 @@ const DESCUENTO_PACK_2 = 0.15; // 15% al llevar 2
 const DESCUENTO_PACK_3 = 0.20; // 20% al llevar 3
 
 function switchCalcTab(tab){
+  if (!document.getElementById('calc-tab-cod')) return;   // calculadora quitada
   document.querySelectorAll('[data-calctab]').forEach(b => b.classList.toggle('active', b.dataset.calctab === tab));
   document.getElementById('calc-tab-cod').style.display     = tab === 'cod'     ? '' : 'none';
   document.getElementById('calc-tab-precios').style.display = tab === 'precios' ? '' : 'none';
@@ -18445,6 +18182,7 @@ function switchCalcTab(tab){
 }
 
 function initPrecios() {
+  if (!document.getElementById('precios-loading')) return;   // calculadora quitada
   // Reglas locales: no necesita API
   document.getElementById('precios-loading').style.display = 'none';
   document.getElementById('precios-error').style.display = 'none';
@@ -18660,7 +18398,6 @@ window._vpData = window._vpData || { products: [], rankings: {}, folderContents:
 const VP_TASK_STATES = {
   not_started: { label: '⚪ NO EMPEZADO',      barColor: 'transparent', tagBg: '#94A3B81a', tagColor: '#94A3B8' },
   testing:     { label: '🟣 VIDEOS TESTEOS',   barColor: '#A855F7',     tagBg: '#A855F722', tagColor: '#A855F7' },
-  scaling:     { label: '🔵 VIDEOS ESCALADOS', barColor: '#3B82F6',     tagBg: '#3B82F622', tagColor: '#3B82F6' },
   task_done:   { label: '✅ TAREA TERMINADA',  barColor: '#10B981',     tagBg: '#10B98122', tagColor: '#10B981' }
 };
 
@@ -18704,8 +18441,9 @@ async function initVideosProd(forceReload){
       return;
     }
     renderVideosProdList();
-    // Refresca el ranking principal para que las ganancias MANAGER
-    // (SUBIDO A TIKTOK/META) aparezcan sin necesidad de reload.
+    // Las ordenes de subida de campana se traen aparte y repintan las tarjetas
+    // cuando llegan: asi la lista aparece al toque y no espera a Firestore.
+    cargarOrdenesCampana().then(() => renderVideosProdList()).catch(() => {});
     if (typeof renderRanking === 'function') renderRanking();
     if (status) status.textContent = '✓ ' + products.length + ' productos con carpetas Drive · ' + Object.keys(rankings).length + ' rankings asignados';
   } catch (err) {
@@ -18929,6 +18667,109 @@ function renderVideosProdList(){
 // "0929 (GT) BANDA PARA LA PAPADA". Sin marcador se asume Chile, que es el
 // tenant por defecto en el resto de la app.
 // Las carpetas sueltas no son productos y no llevan link.
+// ─── Orden de subida de campana ─────────────────────────────────────────────
+// Reemplaza a la vieja seccion MANAGER (quitada el 4 dic 2026, Benjamin ya no
+// sube las campanas a mano). El boton escribe un doc en la coleccion
+// bkdrop_ordenes_campana y el agente que sube campanas lo levanta de ahi,
+// igual que hace con la cola de Landing Auto.
+//
+// Estados: pedido -> en-curso -> subida   (o cancelada, que borra el doc)
+const VP_ORDEN_ESTADOS = {
+  pedido:    { label: '📤 SUBIDA PEDIDA', color: '#D4A542', bg: '#D4A54222' },
+  'en-curso':{ label: '⏳ SUBIENDO',      color: '#A855F7', bg: '#A855F722' },
+  subida:    { label: '✅ CAMPAÑA ARRIBA', color: '#10B981', bg: '#10B98122' },
+};
+
+function vpBotonSubirCampana(p){
+  const handle = p.handle || p.id;
+  const orden = (window._vpData.ordenesCampana || {})[handle];
+  if (orden && VP_ORDEN_ESTADOS[orden.estado]) {
+    const c = VP_ORDEN_ESTADOS[orden.estado];
+    const cancelable = orden.estado === 'pedido';
+    return `<span title="${esc(orden.estado === 'subida' ? ('Subida ' + (orden.subidaEn || '')) : 'Pedida ' + (orden.pedidaEn || ''))}" style="display:inline-flex;align-items:center;gap:6px;background:${c.bg};color:${c.color};border:1px solid ${c.color};border-radius:6px;padding:5px 10px;font-size:10px;font-family:'DM Mono',monospace;font-weight:700;white-space:nowrap">${c.label}${cancelable ? `<span onclick="event.stopPropagation(); vpCancelarSubidaCampana('${esc(handle)}')" title="Cancelar el pedido" style="cursor:pointer;opacity:.7">✕</span>` : ''}</span>`;
+  }
+  return `<button onclick="event.stopPropagation(); vpPedirSubidaCampana('${esc(handle)}')" title="Le manda la orden al agente para que arme y suba la campaña" style="background:transparent;border:1.5px solid var(--accent);color:var(--accent);border-radius:6px;padding:5px 10px;font-size:10px;font-family:'DM Mono',monospace;cursor:pointer;font-weight:700;white-space:nowrap">📤 SUBIR CAMPAÑA</button>`;
+}
+
+// Cuenta los mp4 que ya estan en "2 - Testeo": es lo que el agente va a subir.
+function vpVideosDeTesteo(handle){
+  const contents = (window._vpData.folderContents || {})[handle] || {};
+  return (contents.testeo || []).map(f => f.name).filter(Boolean);
+}
+
+async function vpPedirSubidaCampana(handle){
+  const p = (window._vpData.products || []).find(x => (x.handle || x.id) === handle);
+  if (!p) return;
+  const titulo = p.title || handle;
+  const videos = vpVideosDeTesteo(handle);
+  const aviso = videos.length
+    ? `Pedir que suban la campaña de:\n\n${titulo}\n\n${videos.length} video(s) en 2 - Testeo.`
+    : `Pedir que suban la campaña de:\n\n${titulo}\n\n⚠️ Ojo: todavía no se ven videos en "2 - Testeo".`;
+  if (!confirm(aviso)) return;
+  const esGT = /\(\s*GT\s*\)/i.test(String(titulo));
+  const orden = {
+    handle,
+    titulo,
+    pais: esGT ? 'gt' : 'chile',
+    landingUrl: vpUrlTienda(p) || '',
+    driveUrl: p.productFolderId ? ('https://drive.google.com/drive/folders/' + p.productFolderId) : '',
+    testeoId: p.testeoId || '',
+    videos,
+    estado: 'pedido',
+    pedidaEn: new Date().toISOString(),
+    creadoPor: (typeof currentUser !== 'undefined' ? currentUser : '') || '',
+  };
+  try {
+    if (typeof firebase === 'undefined' || !firebase.firestore) throw new Error('Firestore no disponible');
+    await firebase.firestore().collection('bkdrop_ordenes_campana').doc(handle).set(orden, { merge: true });
+    window._vpData.ordenesCampana = window._vpData.ordenesCampana || {};
+    window._vpData.ordenesCampana[handle] = orden;
+    vpRefrescarTarjeta(handle);
+    showToast('📤 Orden enviada: ' + titulo, '📤', 'success');
+  } catch (e) {
+    showToast('No pude mandar la orden: ' + (e.message || '?'), '⚠️', 'error');
+  }
+}
+
+async function vpCancelarSubidaCampana(handle){
+  if (!confirm('¿Cancelar el pedido de subida de esta campaña?')) return;
+  try {
+    await firebase.firestore().collection('bkdrop_ordenes_campana').doc(handle).delete();
+    if (window._vpData.ordenesCampana) delete window._vpData.ordenesCampana[handle];
+    vpRefrescarTarjeta(handle);
+    showToast('Pedido cancelado', '↩', 'success');
+  } catch (e) {
+    showToast('No pude cancelar: ' + (e.message || '?'), '⚠️', 'error');
+  }
+}
+
+// Redibuja una sola tarjeta sin recargar toda la lista.
+function vpRefrescarTarjeta(handle){
+  const card = document.querySelector('.vp-product-card[data-handle="' + (window.CSS && CSS.escape ? CSS.escape(handle) : handle) + '"]');
+  const p = (window._vpData.products || []).find(x => (x.handle || x.id) === handle);
+  if (!card || !p) { if (typeof renderVideosProdList === 'function') renderVideosProdList(); return; }
+  const abierta = card.querySelector('.vp-folders') && card.querySelector('.vp-folders').style.display !== 'none';
+  const tmp = document.createElement('div');
+  tmp.innerHTML = renderVideosProdCard(p);
+  const nueva = tmp.firstElementChild;
+  if (!nueva) return;
+  card.replaceWith(nueva);
+  if (abierta) toggleVideosProdCard(handle);
+}
+
+// Trae de Firestore las ordenes de campana vivas para pintarlas en las tarjetas.
+async function cargarOrdenesCampana(){
+  try {
+    if (typeof firebase === 'undefined' || !firebase.firestore) return;
+    const snap = await firebase.firestore().collection('bkdrop_ordenes_campana').get();
+    const map = {};
+    snap.forEach(d => { map[d.id] = d.data(); });
+    window._vpData.ordenesCampana = map;
+  } catch (e) {
+    console.warn('[ordenes-campana] no pude cargar:', e);
+  }
+}
+
 function vpUrlTienda(p){
   // 27 nov 2026: una carpeta de BATCH se crea suelta (su doc se llama
   // "suelta-<ts>"), asi que su handle NO es el del producto y el link salia
@@ -19021,7 +18862,6 @@ function renderVideosProdCard(p){
   const STATUS_SHORT = {
     not_started: '⚪ NO EMPEZADO',
     testing:     '🟣 EN TESTEO',
-    scaling:     '🔵 EN ESCALADO',
     task_done:   '✅ TERMINADO',
   };
   const statusBadge = `<span style="display:inline-flex;align-items:center;justify-content:center;background:${cfg.tagBg};color:${cfg.tagColor};padding:6px 14px;border-radius:20px;font-size:13px;font-family:'Montserrat',sans-serif;font-weight:800;border:1.5px solid ${cfg.tagColor};flex-shrink:0;white-space:nowrap">${STATUS_SHORT[status] || cfg.label}</span>`;
@@ -19081,6 +18921,7 @@ function renderVideosProdCard(p){
             ${webUrl ? `<a href="${webUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="${esc(webUrl)}" style="background:#111111;color:#fff;text-decoration:none;border-radius:6px;padding:5px 10px;font-size:10px;font-family:'DM Mono',monospace">↗ Web</a>` : ''}
             ${webUrl ? `<button onclick="event.stopPropagation(); vpCopiarUrlTienda('${esc(webUrl)}')" title="Copiar el link para el manager" style="background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:10px;font-family:'DM Mono',monospace;cursor:pointer">⧉</button>` : ''}
             ${driveUrl ? `<a href="${driveUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="background:#4285F4;color:#fff;text-decoration:none;border-radius:6px;padding:5px 10px;font-size:10px;font-family:'DM Mono',monospace">↗ Drive</a>` : ''}
+            ${vpBotonSubirCampana(p)}
             <span class="vp-chevron" style="font-size:18px;color:var(--muted);transition:transform 0.2s">▾</span>
           </div>
           ${responsibleBadge}
@@ -19545,15 +19386,15 @@ function renderVideosProdFolders(p){
   const folders = [
     { type: 'brutos',   id: p.brutosId,   label: '1 — Brutos',   color: '#94A3B8', icon: '🎬' },
     { type: 'testeo',   id: p.testeoId,   label: '2 — Testeo',   color: '#F59E0B', icon: '🧪' },
-    { type: 'escalado', id: p.escaladoId, label: '3 — Escalado', color: '#111111', icon: '🚀' },
   ];
   return folders.map(f => {
     const assignKey = handle + '__' + f.type;
     const assignment = window._vpData.assignments[assignKey] || {};
     const responsible = assignment.responsible || '';
     const status = assignment.status || 'pending';
-    // Botones de estado solo en testeo y escalado (no brutos — son crudos)
-    const showStatus = (f.type === 'testeo' || f.type === 'escalado');
+    // Botones de estado solo en testeo (brutos son crudos; escalado se quito
+    // el 4 dic 2026 porque nunca se uso).
+    const showStatus = (f.type === 'testeo');
     let statusBtn = '';
     if (showStatus) {
       if (status === 'pending') {
@@ -19612,7 +19453,7 @@ async function setFolderStatus(handle, folderType, newStatus){
       if (folders) {
         folders.innerHTML = renderVideosProdFolders(p);
         const contents = window._vpData.folderContents[handle] || {};
-        ['brutos','testeo','escalado'].forEach(t => {
+        ['brutos','testeo'].forEach(t => {
           if (contents[t]) {
             const container = document.getElementById('vp-folder-' + handle + '-' + t);
             if (container) container.innerHTML = renderVideosList(contents[t], t, handle);
@@ -19652,7 +19493,6 @@ async function loadAllFoldersForProduct(p){
   const folders = [
     { type: 'brutos',   id: p.brutosId },
     { type: 'testeo',   id: p.testeoId },
-    { type: 'escalado', id: p.escaladoId },
   ];
   await Promise.all(folders.map(f => loadDriveFolder(handle, f.type, f.id)));
 }
@@ -19680,8 +19520,8 @@ function renderVideosList(files, type, handle){
   if (!files.length) {
     return '<div style="font-size:11px;color:var(--muted);text-align:center;padding:12px 8px;font-style:italic">Sin videos todavía</div>';
   }
-  // Ranking disponible en Testeo Y Escalado (Brutos sin ranking — son crudos)
-  const showRank = (type === 'testeo' || type === 'escalado');
+  // Ranking disponible en Testeo (Brutos sin ranking — son crudos)
+  const showRank = (type === 'testeo');
   return '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px">' +
     files.map(f => renderVideoCard(f, type, handle, showRank)).join('') +
     '</div>';
@@ -19731,30 +19571,10 @@ function renderVideoCard(file, type, handle, showRank){
     `;
   }
 
-  // Botón "Listo para ads" — solo en testeo (junto al ranking). Sirve para
-  // que el editor avise al subidor (sección MANAGER) que el video está listo.
-  let readyForAdsHtml = '';
-  if (showRank) {
-    const isReady = !!(r && r.readyForAds);
-    const isUploaded = !!(r && r.uploadedToAds);
-    const safeFileName = esc(file.name).replace(/'/g, "\\'");
-    if (isUploaded) {
-      // Antes esto era un cartel muerto: una vez marcado como subido no habia
-      // como devolverlo a la cola del MANAGER. El unico "deshacer" vivia en el
-      // toast, que se va a los segundos.
-      readyForAdsHtml = `<div style="padding:6px 10px;border-top:1px dashed var(--border);background:var(--surface)" onclick="event.stopPropagation()">
-        <button onclick="event.stopPropagation();setVideoUploadedToAds('${esc(file.id)}', false, '${esc(handle)}', '${safeFileName}')" title="Vuelve a la cola del MANAGER como tarea pendiente" style="width:100%;background:transparent;border:1.5px dashed var(--muted);color:var(--muted);border-radius:5px;padding:5px 8px;font-size:10px;font-family:'DM Mono',monospace;cursor:pointer;font-weight:600">✓ YA SUBIDO A ADS · ↩ reactivar</button>
-      </div>`;
-    } else if (isReady) {
-      readyForAdsHtml = `<div style="padding:6px 10px;border-top:1px dashed var(--border);background:var(--surface)" onclick="event.stopPropagation()">
-        <button onclick="event.stopPropagation();setVideoReadyForAds('${esc(file.id)}', false, '${esc(handle)}', '${safeFileName}')" title="Desmarcar — el subidor ya no lo verá en MANAGER" style="width:100%;background:#111111;color:#fff;border:none;border-radius:5px;padding:6px 8px;font-size:10px;font-family:'DM Mono',monospace;cursor:pointer;font-weight:700">📤 LISTO PARA ADS · click para desmarcar</button>
-      </div>`;
-    } else {
-      readyForAdsHtml = `<div style="padding:6px 10px;border-top:1px dashed var(--border);background:var(--surface)" onclick="event.stopPropagation()">
-        <button onclick="event.stopPropagation();setVideoReadyForAds('${esc(file.id)}', true, '${esc(handle)}', '${safeFileName}')" title="Aparecerá en MANAGER para que el subidor lo levante a ads" style="width:100%;background:transparent;border:1.5px solid var(--accent);color:var(--accent);border-radius:5px;padding:5px 8px;font-size:10px;font-family:'DM Mono',monospace;cursor:pointer;font-weight:600">📤 Marcar listo para ads</button>
-      </div>`;
-    }
-  }
+  // El boton "Listo para ads" por video se quito el 4 dic 2026 junto con la
+  // seccion MANAGER: ahora la orden de subir campana se pide entera desde la
+  // tarjeta del producto (vpPedirSubidaCampana).
+  const readyForAdsHtml = '';
 
   // Comentarios del video (instrucciones para edición / feedback editor↔admin)
   const notes = (r && r.notes) || '';
@@ -20174,7 +19994,7 @@ async function setVideoRank(fileId, rank, handle, fileName){
     showToast('Ranking actualizado: ' + (n || '—'), '⭐', 'success');
     // Re-render folder(s) que contengan este file para refrescar el color del select
     const contents = window._vpData.folderContents[handle] || {};
-    ['testeo', 'escalado'].forEach(t => {
+    ['testeo'].forEach(t => {
       if (contents[t] && contents[t].some(f => f.id === fileId)) {
         const container = document.getElementById('vp-folder-' + handle + '-' + t);
         if (container) container.innerHTML = renderVideosList(contents[t], t, handle);
@@ -20185,271 +20005,7 @@ async function setVideoRank(fileId, rank, handle, fileName){
   }
 }
 
-// Al pasar un video de TESTEO al MANAGER se copia sola la URL de la landing:
-// es lo primero que se necesita despues, al armar el anuncio. Devuelve true
-// si alcanzo a escribir el portapapeles, para que el toast lo diga.
-//
-// Se usa writeText SIN await a proposito: esta funcion la llama
-// setVideoReadyForAds antes de guardar en Firestore, y esperar aca retrasaria
-// el guardado. Si el navegador rechaza el permiso no se avisa: el video igual
-// queda marcado y el link sigue estando en el boton ⧉ de la tarjeta.
-function vpLinkDelProducto(handle){
-  try {
-    const productos = (window._vpData && window._vpData.products) || [];
-    const p = productos.find(function(x){ return (x.handle || x.id) === handle; });
-    return p ? (vpUrlTienda(p) || '') : '';
-  } catch (_) {
-    return '';
-  }
-}
 
-function vpCopiarLinkDelProducto(handle){
-  try {
-    const url = vpLinkDelProducto(handle);
-    if (!url) return false;
-    if (!navigator.clipboard || !navigator.clipboard.writeText) return false;
-    navigator.clipboard.writeText(url).catch(function(){});
-    return true;
-  } catch (_) {
-    return false;
-  }
-}
-
-// ── Workflow editor → subidor ────────────────────────────────────────────────
-// Editor marca un video de carpeta TESTEO como "listo para ads".
-// Subidor lo ve en la sección "Subir a ads" y marca "ya subido" cuando termina.
-async function setVideoReadyForAds(fileId, ready, handle, fileName){
-  // El link se copia ANTES de tocar Firestore: navigator.clipboard necesita
-  // que el gesto del click siga vigente, y despues de un await puede haberse
-  // perdido. Es lo que despues se pega en el manager de ads.
-  let linkCopiado = false;
-  if (ready) linkCopiado = vpCopiarLinkDelProducto(handle);
-  try {
-    if (typeof firebase === 'undefined' || !firebase.firestore) throw new Error('Firestore no disponible');
-    const db = firebase.firestore();
-    const prev = window._vpData.rankings[fileId] || {};
-    const update = {
-      productHandle: handle,
-      fileName: fileName,
-      readyForAds: !!ready,
-      readyForAdsAt: ready ? Date.now() : null,
-      updatedAt: Date.now(),
-    };
-    await db.collection('bkdrop_video_rankings').doc(fileId).set(update, { merge: true });
-    window._vpData.rankings[fileId] = { ...prev, ...update };
-
-    // El link tiene que VIAJAR con el producto, no quedarse en el portapapeles:
-    // el subidor abre MANAGER y necesita el boton "↗ Abrir" ya puesto. Se
-    // escribe solo si el campo esta vacio, para no pisar un link cargado a mano.
-    let linkGuardado = false;
-    if (ready) {
-      const tareas = window._vpData.productTasks || {};
-      const task = tareas[handle] || {};
-      if (!String(task.landingUrl || '').trim()) {
-        const url = vpLinkDelProducto(handle);
-        if (url) {
-          const upd = { handle, landingUrl: url, updatedAt: Date.now() };
-          await db.collection('bkdrop_video_product_tasks').doc(handle).set(upd, { merge: true });
-          if (!window._vpData.productTasks) window._vpData.productTasks = {};
-          window._vpData.productTasks[handle] = { ...task, ...upd };
-          linkGuardado = true;
-          if (typeof renderAdsQueue === 'function') renderAdsQueue();
-        }
-      }
-    }
-
-    showToast(ready ? ((linkGuardado || linkCopiado) ? 'Listo para ads · link del producto listo' : 'Marcado listo para ads') : 'Desmarcado',
-              ready ? '📤' : '↩', 'success');
-    // Re-render del folder testeo de ese producto
-    const contents = window._vpData.folderContents[handle] || {};
-    if (contents.testeo) {
-      const container = document.getElementById('vp-folder-' + handle + '-testeo');
-      if (container) container.innerHTML = renderVideosList(contents.testeo, 'testeo', handle);
-    }
-  } catch (err) {
-    showToast('Error: ' + (err.message || '?'), '⚠️', 'error');
-  }
-}
-
-// Subidor por producto: se guarda en productTasks.<handle>.uploader. Cada
-// producto puede tener un subidor distinto. Las subidas a TIKTOK/
-// META se atribuyen a este uploader (snapshot en uploadedToTikTokBy /
-// uploadedToMetaBy al momento del click).
-async function setProductUploaderPrompt(handle){
-  const task = (window._vpData.productTasks && window._vpData.productTasks[handle]) || {};
-  const currentUploader = (task.uploader || '').trim();
-  const val = prompt('¿Quién sube este producto a las plataformas?\n\nQueda registrado como responsable de los SUBIDO A TIKTOK/META de este producto.', currentUploader);
-  if (val === null) return null;
-  const trimmed = String(val).trim();
-  try {
-    if (typeof firebase === 'undefined' || !firebase.firestore) throw new Error('Firestore no disponible');
-    const db = firebase.firestore();
-    const update = { handle, uploader: trimmed, updatedAt: Date.now() };
-    await db.collection('bkdrop_video_product_tasks').doc(handle).set(update, { merge: true });
-    if (!window._vpData.productTasks) window._vpData.productTasks = {};
-    window._vpData.productTasks[handle] = { ...task, ...update };
-    if (trimmed) showToast('Subidor asignado: ' + trimmed, '🙋', 'success');
-    if (typeof renderAdsQueue === 'function') renderAdsQueue();
-    return trimmed;
-  } catch (err) {
-    showToast('Error guardando subidor: ' + (err.message || '?'), '⚠️', 'error');
-    return null;
-  }
-}
-
-// Guarda el link del landing de un producto del MANAGER. Es un campo libre:
-// lo pega el usuario y no se deriva del handle, porque hay carpetas sueltas y
-// handles que no coinciden con el de la tienda.
-async function setProductLandingUrl(handle, url){
-  const clean = String(url || '').trim();
-  const task = (window._vpData.productTasks && window._vpData.productTasks[handle]) || {};
-  if ((task.landingUrl || '') === clean) return;
-  const update = { handle, landingUrl: clean, updatedAt: Date.now() };
-  try {
-    if (typeof firebase === 'undefined' || !firebase.firestore) throw new Error('Firestore no disponible');
-    await firebase.firestore().collection('bkdrop_video_product_tasks').doc(handle).set(update, { merge: true });
-    if (!window._vpData.productTasks) window._vpData.productTasks = {};
-    window._vpData.productTasks[handle] = { ...task, ...update };
-    showToast(clean ? 'Link del landing guardado' : 'Link del landing borrado', '🔗', 'success');
-    renderAdsQueue();
-  } catch (e) {
-    showToast('No pude guardar el link: ' + (e.message || '?'), '⚠️', 'error');
-  }
-}
-
-// Copia al portapapeles lo que haya cargado en el input del producto.
-async function copyProductLandingUrl(handle, btn){
-  const input = document.getElementById('ads-landing-' + handle);
-  const val = input ? String(input.value || '').trim() : '';
-  if (!val) { showToast('Todavía no hay link cargado', '⚠️', 'warn'); return; }
-  try {
-    await navigator.clipboard.writeText(val);
-    if (btn) { const t = btn.textContent; btn.textContent = '✅ Copiado'; setTimeout(() => { btn.textContent = t; }, 1500); }
-  } catch (_) {
-    showToast('No pude copiar', '⚠️', 'error');
-  }
-}
-
-// Cambia el estado de plataforma (TikTok/Meta) a nivel producto.
-//   action = 'upload' → marcar subido
-//   action = 'skip'   → marcar "no aplica"
-//   action = 'reset'  → volver a pendiente
-// Guarda snapshot del responsable al momento del upload para que el conteo
-// no se mueva si después el responsable cambia. Ya no genera dinero.
-async function setProductPlatformState(handle, platform, action){
-  const task = (window._vpData.productTasks && window._vpData.productTasks[handle]) || {};
-  const capPlat = platform === 'tiktok' ? 'TikTok' : 'Meta';
-  const upField    = 'uploadedTo' + capPlat;   // uploadedToTikTok / uploadedToMeta
-  const upAtField  = upField + 'At';
-  const upByField  = upField + 'By';
-  const skField    = upField + 'Skipped';      // uploadedToTikTokSkipped
-  const skAtField  = skField + 'At';
-
-  // Al hacer upload: cobra el subidor asignado a ESTE producto (no un valor
-  // global). Si el producto no tiene subidor, pedimos el nombre y lo
-  // guardamos en productTasks.<handle>.uploader, después continuamos.
-  let uploader = '';
-  if (action === 'upload') {
-    uploader = (task.uploader || '').trim();
-    if (!uploader) {
-      const set = await setProductUploaderPrompt(handle);
-      if (!set) return;
-      uploader = set;
-    }
-  }
-
-  const update = { handle, updatedAt: Date.now() };
-  if (action === 'upload') {
-    update[upField]   = true;
-    update[upAtField] = Date.now();
-    update[upByField] = uploader;
-    update[skField]   = false;
-    update[skAtField] = null;
-  } else if (action === 'skip') {
-    update[upField]   = false;
-    update[upAtField] = null;
-    update[upByField] = null;
-    update[skField]   = true;
-    update[skAtField] = Date.now();
-  } else { // reset → pendiente
-    update[upField]   = false;
-    update[upAtField] = null;
-    update[upByField] = null;
-    update[skField]   = false;
-    update[skAtField] = null;
-  }
-
-  try {
-    if (typeof firebase === 'undefined' || !firebase.firestore) throw new Error('Firestore no disponible');
-    const db = firebase.firestore();
-    await db.collection('bkdrop_video_product_tasks').doc(handle).set(update, { merge: true });
-    if (!window._vpData.productTasks) window._vpData.productTasks = {};
-    window._vpData.productTasks[handle] = { ...task, ...update };
-    if (action === 'upload') {
-      const undoHtml = '<button onclick="setProductPlatformState(\'' + handle + '\', \'' + platform + '\', \'reset\')" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:6px;padding:3px 12px;font-size:11px;font-family:\'DM Mono\',monospace;cursor:pointer;margin-left:10px;font-weight:700">↩ DESHACER</button>';
-      showToast('Subido a ' + capPlat + ' · ' + uploader + undoHtml, '📤', 'success');
-    } else if (action === 'skip') {
-      showToast('Marcado no aplica en ' + capPlat, '—', 'info');
-    } else {
-      showToast('Restaurado a pendiente en ' + capPlat, '↩', 'success');
-    }
-    if (typeof renderAdsQueue === 'function') renderAdsQueue();
-    if (typeof renderVpRespSummary === 'function') renderVpRespSummary();
-    if (typeof renderRanking === 'function') renderRanking();
-  } catch (err) {
-    showToast('Error: ' + (err.message || '?'), '⚠️', 'error');
-  }
-}
-
-// Fecha planificada/real de subida (formato YYYY-MM-DD). Persiste en
-// bkdrop_video_rankings.<fileId>.uploadDate.
-async function setVideoUploadDate(fileId, date, handle, fileName){
-  try {
-    if (typeof firebase === 'undefined' || !firebase.firestore) throw new Error('Firestore no disponible');
-    const db = firebase.firestore();
-    const prev = window._vpData.rankings[fileId] || {};
-    const update = {
-      productHandle: handle,
-      fileName: fileName,
-      uploadDate: (date || '').trim() || null,
-      updatedAt: Date.now(),
-    };
-    await db.collection('bkdrop_video_rankings').doc(fileId).set(update, { merge: true });
-    window._vpData.rankings[fileId] = { ...prev, ...update };
-    // No re-render: el input ya tiene el valor visible.
-  } catch (err) {
-    showToast('Error guardando fecha: ' + (err.message || '?'), '⚠️', 'error');
-  }
-}
-
-async function setVideoUploadedToAds(fileId, uploaded, handle, fileName){
-  try {
-    if (typeof firebase === 'undefined' || !firebase.firestore) throw new Error('Firestore no disponible');
-    const db = firebase.firestore();
-    const prev = window._vpData.rankings[fileId] || {};
-    const update = {
-      productHandle: handle,
-      fileName: fileName,
-      uploadedToAds: !!uploaded,
-      uploadedToAdsAt: uploaded ? Date.now() : null,
-      updatedAt: Date.now(),
-    };
-    await db.collection('bkdrop_video_rankings').doc(fileId).set(update, { merge: true });
-    window._vpData.rankings[fileId] = { ...prev, ...update };
-    if (uploaded) {
-      // Toast con botón Deshacer por si fue click por error.
-      const safeName = String(fileName || '').replace(/'/g, "\\'");
-      const undoHtml = '<button onclick="setVideoUploadedToAds(\'' + fileId + '\', false, \'' + handle + '\', \'' + safeName + '\')" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:6px;padding:3px 12px;font-size:11px;font-family:\'DM Mono\',monospace;cursor:pointer;margin-left:10px;font-weight:700">↩ DESHACER</button>';
-      showToast('Marcado como subido' + undoHtml, '✓', 'success');
-    } else {
-      showToast('Reabierto · vuelve a la cola', '↩', 'success');
-      if (typeof renderVideosProdList === 'function') renderVideosProdList();
-    }
-    if (typeof renderAdsQueue === 'function') renderAdsQueue();
-  } catch (err) {
-    showToast('Error: ' + (err.message || '?'), '⚠️', 'error');
-  }
-}
 
 // ─── Prompt Copys Meta+TikTok Ads (sección MANAGER, in-app con Gemini) ─────
 // Región seleccionada por el usuario. Se persiste en localStorage para que
@@ -22985,266 +22541,6 @@ function initGuatemala(){
   const st = document.getElementById('gt-status');
   if (!puede && st) st.textContent = 'Tu usuario puede crear landings de Guatemala, pero no confirmar pedidos.';
   if (puede && !_gtOrdenes.length) gtRender();
-}
-
-function renderAdsQueue(){
-  const container = document.getElementById('ads-queue-list');
-  if (!container) return;
-  const rankings = (window._vpData && window._vpData.rankings) || {};
-  const productTasks = (window._vpData && window._vpData.productTasks) || {};
-  const products = (window._vpData && window._vpData.products) || [];
-  const productByHandle = {};
-  for (const p of products) productByHandle[p.handle || p.id] = p;
-
-  const pending = [];
-  for (const fileId of Object.keys(rankings)) {
-    const r = rankings[fileId] || {};
-    if (r.readyForAds && !r.uploadedToAds) pending.push({ fileId, ...r });
-  }
-
-  if (!pending.length) {
-    container.innerHTML = `<div style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:40px;text-align:center;color:var(--muted2);font-size:13px">
-      <div style="font-size:48px;margin-bottom:12px">✨</div>
-      <div style="margin-bottom:6px">No hay videos pendientes de subir.</div>
-      <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace">Cuando el editor marque un video como "📤 Listo para ads" en la carpeta de testeo, aparecerá acá.</div>
-    </div>`;
-    return;
-  }
-
-  // Agrupar videos pendientes por producto
-  const byProduct = {};
-  for (const it of pending) {
-    const h = it.productHandle || '_sin_producto';
-    if (!byProduct[h]) byProduct[h] = [];
-    byProduct[h].push(it);
-  }
-
-  // Handles a mostrar: SOLO productos con videos pendientes. Cuando el
-  // subidor marca el último video como LISTO, el producto sale del MANAGER
-  // (comportamiento original). Los botones SUBIDO A TIKTOK/META deben
-  // apretarse ANTES de marcar el último video como LISTO.
-  //
-  // Orden por antiguedad del primer video listo, NO por cantidad de
-  // pendientes. Con el orden anterior, marcar un video hacia caer el producto
-  // al final de la lista y habia que volver a buscarlo; asi la posicion queda
-  // fija hasta que se terminan todos sus videos y el producto desaparece.
-  // El orden se calcula sobre TODOS los videos del producto que alguna vez se
-  // marcaron listos —incluidos los ya subidos—, no sobre los pendientes. Si
-  // se usan solo los pendientes, al marcar el mas viejo el minimo salta al
-  // siguiente y el producto igual se mueve de lugar.
-  const primerListoPorProducto = {};
-  for (const fid of Object.keys(rankings)) {
-    const r = rankings[fid] || {};
-    if (!r.readyForAds || !r.readyForAdsAt) continue;
-    const ph = r.productHandle || '_sin_producto';
-    if (primerListoPorProducto[ph] == null || r.readyForAdsAt < primerListoPorProducto[ph]) {
-      primerListoPorProducto[ph] = r.readyForAdsAt;
-    }
-  }
-  const ordenDe = (hh) => (primerListoPorProducto[hh] != null ? primerListoPorProducto[hh] : Infinity);
-  const handles = Object.keys(byProduct).sort((a, b) => (ordenDe(a) - ordenDe(b)) || a.localeCompare(b));
-
-  const fmtTime = (ts) => {
-    if (!ts) return '—';
-    try { return new Date(ts).toLocaleString('es-CL', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }); }
-    catch { return '—'; }
-  };
-
-  // Agrupacion por fecha "Subir el", con los MISMOS criterios que Videos por
-  // producto (vpDayDiff/vpFmtWD): atrasadas, hoy, manana, futuras, sin fecha.
-  // La fecha del producto es la mas urgente de sus videos, calculada sobre
-  // TODOS los que alguna vez se marcaron listos —no solo los pendientes— para
-  // que marcar uno como LISTO no cambie el producto de grupo.
-  // Solo cuentan los videos que SIGUEN pendientes. Antes se miraban todos los
-  // que alguna vez se marcaron listos, y un video ya subido con fecha vieja
-  // tiraba el producto a ATRASADAS aunque lo que falta sea para mañana.
-  // Como los pendientes de un producto suelen compartir fecha, la posicion
-  // igual no se mueve al ir marcando LISTO.
-  const fechaDeProducto = {};
-  for (const it of pending) {
-    const d = (it.uploadDate || '').trim();
-    if (!d) continue;
-    const ph = it.productHandle || '_sin_producto';
-    if (!fechaDeProducto[ph] || d < fechaDeProducto[ph]) fechaDeProducto[ph] = d;
-  }
-
-  const hoyISO = (typeof vpTodayISO === 'function') ? vpTodayISO() : '';
-  const mananaISO = (typeof vpAddDaysISO === 'function') ? vpAddDaysISO(hoyISO, 1) : '';
-  const GRUPOS = {};
-  const grupoDe = (hh) => {
-    const d = fechaDeProducto[hh] || '';
-    if (!d || !hoyISO) {
-      GRUPOS['_sinfecha_'] = { label: '⚪ SIN FECHA', order: 4, color: 'var(--muted)' };
-      return '_sinfecha_';
-    }
-    const diff = vpDayDiff(hoyISO, d);
-    if (diff < 0) { GRUPOS['_atrasadas_'] = { label: '🔴 ATRASADAS', order: 0, color: '#dc2626' }; return '_atrasadas_'; }
-    if (diff === 0) { GRUPOS['_hoy_'] = { label: '📌 TAREA DE HOY · ' + vpFmtDM(hoyISO), order: 1, color: '#111111' }; return '_hoy_'; }
-    if (d === mananaISO) { GRUPOS[d] = { label: '🟠 MAÑANA · ' + vpFmtWD(d), order: 2, color: '#f59e0b' }; return d; }
-    GRUPOS[d] = { label: '📅 ' + vpFmtWD(d), order: 3, color: 'var(--accent)' };
-    return d;
-  };
-
-  const htmlPorGrupo = {};
-  let html = '<div style="font-size:11px;color:var(--muted);font-family:\'DM Mono\',monospace;margin-bottom:10px">' + pending.length + ' video(s) pendientes en ' + handles.length + ' producto(s)</div>';
-  for (const h of handles) {
-    const _desde = html.length;
-    const p = productByHandle[h];
-    const title = p ? (p.title || h) : h;
-    const items = (byProduct[h] || []).sort((a, b) => (b.readyForAdsAt || 0) - (a.readyForAdsAt || 0));
-    const driveFolderUrl = (p && p.productFolderId) ? 'https://drive.google.com/drive/folders/' + p.productFolderId : null;
-    const task = productTasks[h] || {};
-    const uploader = (task.uploader || '').trim();
-    const ocUp = uploader && typeof getOwnerColor === 'function' ? getOwnerColor(uploader) : null;
-    const uploaderBadge = uploader
-      ? '<span onclick="setProductUploaderPrompt(\'' + esc(h) + '\')" title="Click para cambiar el subidor de este producto" style="cursor:pointer;font-size:10px;font-family:\'DM Mono\',monospace;background:' + ((ocUp && ocUp.avatar) || '#F59E0B') + ';color:#fff;padding:3px 10px;border-radius:10px;font-weight:700">🙋 ' + esc(uploader) + ' ✏️</span>'
-      : '<span onclick="setProductUploaderPrompt(\'' + esc(h) + '\')" title="Click para asignar quien lo sube" style="cursor:pointer;font-size:10px;font-family:\'DM Mono\',monospace;background:transparent;color:var(--peach);border:1.5px dashed var(--peach);padding:2px 10px;border-radius:10px;font-weight:700">🙋 asignar subidor</span>';
-    html += '<div style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px">' +
-      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">' +
-        '<div style="font-family:\'Montserrat\',sans-serif;font-weight:800;font-size:14px;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(title) + '">📦 ' + esc(title) + '</div>' +
-        uploaderBadge +
-        '<span style="font-size:10px;color:var(--muted);font-family:\'DM Mono\',monospace;background:var(--surface2);padding:3px 8px;border-radius:10px">' + items.length + ' pendiente' + (items.length !== 1 ? 's' : '') + '</span>' +
-        (driveFolderUrl ? '<a href="' + driveFolderUrl + '" target="_blank" rel="noopener" style="background:#4285F4;color:#fff;text-decoration:none;border-radius:6px;padding:4px 10px;font-size:10px;font-family:\'DM Mono\',monospace">↗ Drive producto</a>' : '') +
-      '</div>' +
-      // Link al landing: campo libre por producto. Se guarda en Firestore
-      // (productTasks.<handle>.landingUrl) para que lo vea todo el equipo.
-      '<div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap">' +
-        '<span style="font-size:10px;color:var(--muted);font-family:\'DM Mono\',monospace;white-space:nowrap">🔗 Landing</span>' +
-        '<input id="ads-landing-' + esc(h) + '" type="text" value="' + esc(task.landingUrl || '') + '" placeholder="Pegá acá el link del landing…" ' +
-          'onchange="setProductLandingUrl(\'' + esc(h) + '\', this.value)" ' +
-          'style="flex:1;min-width:220px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:6px 10px;font-size:11px;font-family:\'DM Mono\',monospace">' +
-        '<button onclick="copyProductLandingUrl(\'' + esc(h) + '\', this)" title="Copiar el link" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:6px 12px;font-size:10px;font-family:\'DM Mono\',monospace;cursor:pointer;font-weight:700;white-space:nowrap">📋 Copiar</button>' +
-        (task.landingUrl ? '<a href="' + esc(task.landingUrl) + '" target="_blank" rel="noopener" style="background:#111111;color:#fff;text-decoration:none;border-radius:6px;padding:6px 12px;font-size:10px;font-family:\'DM Mono\',monospace;font-weight:700;white-space:nowrap">↗ Abrir</a>' : '') +
-      '</div>' +
-      '<div style="display:flex;flex-direction:column;gap:8px">';
-    for (const it of items) {
-      const safeName = esc(it.fileName || '').replace(/'/g, "\\'");
-      const driveUrl = 'https://drive.google.com/file/d/' + encodeURIComponent(it.fileId) + '/view';
-      const rank = it.rank ? '★ ' + it.rank : '';
-      const uploadDate = it.uploadDate || '';
-      html += '<div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;flex-wrap:wrap">' +
-        '<div style="flex:1;min-width:200px">' +
-          '<div style="font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(it.fileName || '') + '">' + esc(it.fileName || '') + '</div>' +
-          '<div style="font-size:9px;color:var(--muted);font-family:\'DM Mono\',monospace;margin-top:3px">📤 Listo: ' + fmtTime(it.readyForAdsAt) + (rank ? ' · ' + rank : '') + '</div>' +
-        '</div>' +
-        '<label style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--muted);font-family:\'DM Mono\',monospace">' +
-          '📅 Subir el: ' +
-          '<input type="date" value="' + esc(uploadDate) + '" onchange="setVideoUploadDate(\'' + esc(it.fileId) + '\', this.value, \'' + esc(it.productHandle || '') + '\', \'' + safeName + '\')" style="background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:11px;font-family:\'DM Mono\',monospace;padding:3px 6px;border-radius:5px">' +
-        '</label>' +
-        '<a href="' + driveUrl + '" target="_blank" rel="noopener" style="background:#4285F4;color:#fff;text-decoration:none;border-radius:6px;padding:6px 12px;font-size:11px;font-family:\'DM Mono\',monospace">↗ Ver video</a>' +
-        '<button onclick="setVideoUploadedToAds(\'' + esc(it.fileId) + '\', true, \'' + esc(it.productHandle || '') + '\', \'' + safeName + '\')" style="background:#111111;color:#fff;border:none;border-radius:6px;padding:6px 16px;font-size:12px;font-family:\'DM Mono\',monospace;cursor:pointer;font-weight:800;letter-spacing:.5px">✓ LISTO</button>' +
-      '</div>';
-    }
-    html += '</div>'; // cierre lista de videos
-
-    // Footer del producto: SUBIDO / NO APLICA por plataforma. 3 estados:
-    // pendiente (mostrar 2 botones: SUBIDO + ✕ N/A), subido (queda el
-    // subidor registrado), no aplica (gris).
-    const platBtn = (plat) => {
-      const capPlat = plat === 'tiktok' ? 'TikTok' : 'Meta';
-      const emoji = plat === 'tiktok' ? '🎵' : '📘';
-      const color = plat === 'tiktok' ? '#FE2C55' : '#1877F2';
-      const upField = 'uploadedTo' + capPlat;
-      const skField = upField + 'Skipped';
-      const uploaded = !!task[upField];
-      const skipped  = !!task[skField];
-      const by = task[upField + 'By'] || '';
-      const at = task[upField + 'At'];
-
-      if (uploaded) {
-        return '<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#111111;color:#fff;border-radius:8px;flex:1;min-width:200px">' +
-          '<span style="font-family:\'DM Mono\',monospace;font-weight:800;font-size:12px">✓ Subido a ' + capPlat + '</span>' +
-          '<span style="font-size:10px;opacity:.9;font-family:\'DM Mono\',monospace">· ' + fmtTime(at) + (by ? ' · por ' + esc(by) : '') + '</span>' +
-          '<span style="flex:1"></span>' +
-          '<button onclick="setProductPlatformState(\'' + esc(h) + '\', \'' + plat + '\', \'reset\')" title="Deshacer — vuelve a pendiente" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:6px;padding:3px 10px;font-size:10px;font-family:\'DM Mono\',monospace;cursor:pointer">↩</button>' +
-          '</div>';
-      }
-      if (skipped) {
-        return '<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border:1px dashed var(--border);color:var(--muted);border-radius:8px;flex:1;min-width:200px">' +
-          '<span style="font-family:\'DM Mono\',monospace;font-weight:700;font-size:12px">— No aplica ' + capPlat + '</span>' +
-          '<span style="flex:1"></span>' +
-          '<button onclick="setProductPlatformState(\'' + esc(h) + '\', \'' + plat + '\', \'reset\')" title="Volver a pendiente" style="background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:3px 10px;font-size:10px;font-family:\'DM Mono\',monospace;cursor:pointer">↩</button>' +
-          '</div>';
-      }
-      // Pendiente: dos botones (SUBIDO + N/A) juntos.
-      const upTitle = 'Marcar subido a ' + capPlat;
-      return '<div style="display:flex;gap:6px;flex:1;min-width:200px">' +
-        '<button onclick="setProductPlatformState(\'' + esc(h) + '\', \'' + plat + '\', \'upload\')" title="' + esc(upTitle) + '" style="background:' + color + ';color:#fff;border:none;border-radius:8px;padding:10px 12px;font-size:12px;font-family:\'DM Mono\',monospace;font-weight:800;cursor:pointer;flex:1;letter-spacing:.5px">' + emoji + ' SUBIDO A ' + capPlat.toUpperCase() + '</button>' +
-        '<button onclick="setProductPlatformState(\'' + esc(h) + '\', \'' + plat + '\', \'skip\')" title="Marcar que no aplica a ' + capPlat + '" style="background:transparent;border:1.5px dashed var(--border);color:var(--muted);border-radius:8px;padding:10px 10px;font-size:10px;font-family:\'DM Mono\',monospace;cursor:pointer;white-space:nowrap">✕ N/A</button>' +
-      '</div>';
-    };
-
-    html += '<div style="display:flex;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);flex-wrap:wrap">' +
-      platBtn('tiktok') +
-      platBtn('meta') +
-      '</div>';
-
-    html += '</div>'; // cierre card producto
-
-    // El bloque recien generado se saca de `html` y se guarda en su grupo;
-    // se reinsertan todos juntos, con encabezado, despues del bucle.
-    const _bloque = html.slice(_desde);
-    html = html.slice(0, _desde);
-    const _g = grupoDe(h);
-    (htmlPorGrupo[_g] = htmlPorGrupo[_g] || []).push(_bloque);
-  }
-
-  // Orden: atrasadas, hoy, manana, futuras (fecha asc), sin fecha.
-  const clavesGrupo = Object.keys(htmlPorGrupo).sort((ka, kb) => {
-    const a = GRUPOS[ka] || { order: 9 }, b = GRUPOS[kb] || { order: 9 };
-    if (a.order !== b.order) return a.order - b.order;
-    return String(ka).localeCompare(String(kb));
-  });
-  for (const key of clavesGrupo) {
-    const g = GRUPOS[key] || { label: key, color: 'var(--muted)' };
-    const n = htmlPorGrupo[key].length;
-    html += '<div style="display:flex;align-items:center;gap:8px;margin:20px 0 8px;font-family:\'Montserrat\',sans-serif;font-weight:800;font-size:13px;color:' + g.color + ';letter-spacing:.5px;text-transform:uppercase">'
-      + '<span>' + g.label + '</span>'
-      + '<span style="font-size:10px;color:var(--muted);font-family:\'DM Mono\',monospace;font-weight:400">' + n + ' producto' + (n !== 1 ? 's' : '') + '</span>'
-      + '<span style="flex:1;height:1px;background:var(--border)"></span>'
-      + '</div>';
-    html += htmlPorGrupo[key].join('');
-  }
-
-  // ── Subidos a ads (historial reciente) ──────────────────────────────────
-  // Muestra los videos con uploadedToAds=true, ordenados por más recientes
-  // primero. Cada uno tiene un botón "↩ Deshacer" para revertir si se marcó
-  // por accidente. Plegable para no saturar cuando hay muchos.
-  const uploaded = [];
-  for (const fileId of Object.keys(rankings)) {
-    const r = rankings[fileId] || {};
-    if (r.uploadedToAds) uploaded.push({ fileId, ...r });
-  }
-  uploaded.sort((a, b) => (b.uploadedToAdsAt || 0) - (a.uploadedToAdsAt || 0));
-
-  if (uploaded.length) {
-    const MAX_SHOW = 50;
-    const shown = uploaded.slice(0, MAX_SHOW);
-    html += '<details style="background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:0;margin-top:24px" ' + (pending.length === 0 ? 'open' : '') + '>';
-    html += '<summary style="cursor:pointer;padding:14px;font-family:\'Montserrat\',sans-serif;font-weight:800;font-size:14px;color:var(--text);list-style:none;display:flex;align-items:center;gap:10px">' +
-      '<span>✓ Ya subidos a ads</span>' +
-      '<span style="font-size:10px;color:var(--muted);font-family:\'DM Mono\',monospace;background:var(--surface2);padding:3px 8px;border-radius:10px;font-weight:400">' + uploaded.length + (uploaded.length > MAX_SHOW ? ' (mostrando ' + MAX_SHOW + ' más recientes)' : '') + '</span>' +
-      '<span style="font-size:10px;color:var(--muted2);font-family:\'DM Mono\',monospace;font-weight:400">click para abrir · si marcaste alguno por error, podés revertir con ↩ Deshacer</span>' +
-      '</summary>';
-    html += '<div style="padding:0 14px 14px;display:flex;flex-direction:column;gap:6px">';
-    for (const it of shown) {
-      const safeName = esc(it.fileName || '').replace(/'/g, "\\'");
-      const driveUrl = 'https://drive.google.com/file/d/' + encodeURIComponent(it.fileId) + '/view';
-      const handle = it.productHandle || '';
-      const productTitle = (productByHandle[handle] && productByHandle[handle].title) || handle || '?';
-      html += '<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;flex-wrap:wrap">' +
-        '<div style="flex:1;min-width:200px">' +
-          '<div style="font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(it.fileName || '') + '">' + esc(it.fileName || '') + '</div>' +
-          '<div style="font-size:9px;color:var(--muted);font-family:\'DM Mono\',monospace;margin-top:3px">📦 ' + esc(productTitle) + ' · ✓ subido: ' + fmtTime(it.uploadedToAdsAt) + '</div>' +
-        '</div>' +
-        '<a href="' + driveUrl + '" target="_blank" rel="noopener" style="background:#4285F4;color:#fff;text-decoration:none;border-radius:6px;padding:5px 10px;font-size:10px;font-family:\'DM Mono\',monospace">↗ Ver video</a>' +
-        '<button onclick="setVideoUploadedToAds(\'' + esc(it.fileId) + '\', false, \'' + esc(handle) + '\', \'' + safeName + '\')" title="Desmarcar como subido — vuelve a la cola de pendientes arriba" style="background:transparent;border:1.5px solid var(--border);color:var(--text);border-radius:6px;padding:5px 10px;font-size:10px;font-family:\'DM Mono\',monospace;cursor:pointer;font-weight:700">↩ Deshacer</button>' +
-      '</div>';
-    }
-    html += '</div></details>';
-  }
-
-  container.innerHTML = html;
 }
 
 async function pipelineLoadAll(){
