@@ -1513,6 +1513,10 @@
     📈 BENSTOCKY
   </button>
 
+  <button class="tab-btn ng-standalone ng-cta" data-section="lanstock" onclick="switchSection('lanstock')" style="border-color:#F26A1B;background:#14110f;color:#F6EBDD;box-shadow:0 2px 6px rgba(242,106,27,.35);flex-direction:row;gap:7px">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-188 -230 1061 1061" width="22" height="22" aria-hidden="true" style="display:block;flex:none"><circle cx="342.474552957359" cy="300.0" r="530.3350068775791" fill="#111111"/><path d="M36.72627235213205 600.0V0.0H139.0646492434663V600.0ZM78.81705639614856 600.0V501.7881705639615H295.0481430536451V600.0Z" fill="#FFFFFF"/><path d="M499.66712517193946 606.1898211829437Q452.21182943603844 606.1898211829437 418.5804676753782 588.6519944979368Q384.94910591471796 571.1141678129298 366.9986244841815 538.101788170564Q349.0481430536451 505.0894085281981 349.0481430536451 458.04676753782667V425.85969738651994L450.97386519944973 425.0343878954608V457.22145804676757Q450.97386519944973 479.91746905089406 463.76616231086655 492.9160935350757Q476.55845942228336 505.91471801925724 499.25447042640985 505.91471801925724Q521.5378266850068 505.91471801925724 533.7111416781293 493.1224209078405Q545.8844566712517 480.33012379642366 545.8844566712517 458.04676753782667V405.6396148555708Q545.8844566712517 387.07015130674006 534.949105914718 374.48418156808805Q524.0137551581843 361.89821182943604 505.856946354883 351.78817056396144Q487.7001375515818 341.6781292984869 466.6547455295736 331.36176066024757Q446.43466299862445 321.04539202200823 425.595598349381 308.25309491059147Q404.75653370013754 295.4607977991747 387.63136176066024 277.51031636863826Q370.50618982118294 259.5598349381018 359.9834938101788 233.56258596973865Q349.46079779917466 207.5653370013755 349.46079779917466 170.83906464924348V139.88995873452546Q349.46079779917466 70.56396148555712 388.4566712517194 32.18707015130673Q427.4525447042641 -6.1898211829436605 498.42916093535075 -6.1898211829436605Q567.3425034387895 -6.1898211829436605 606.1320495185694 32.59972489683628Q644.9215955983493 71.38927097661622 644.9215955983493 141.54057771664372V175.37826685006877L542.9958734525446 176.61623108665748V142.36588720770288Q542.9958734525446 119.25722145804679 531.2352132049518 106.2585969738652Q519.474552957359 93.2599724896836 498.42916093535075 93.2599724896836Q476.14580467675376 93.2599724896836 463.97248968363135 105.02063273727646Q451.79917469050895 116.78129298486931 451.79917469050895 137.414030261348V177.44154057771664Q451.79917469050895 198.48693259972487 464.3851444291609 211.898211829436Q476.97111416781286 225.30949105914715 496.9848693259972 235.4195323246217Q516.9986244841815 245.52957359009628 539.2819807427785 257.49656121045393Q558.6767537826685 267.40027510316366 577.8651994497936 278.9546079779917Q597.0536451169188 290.5089408528198 612.9408528198073 307.01513067400276Q628.828060522696 323.5213204951857 638.525447042641 347.8679504814305Q648.222833562586 372.2145804676754 648.222833562586 408.1155433287483V458.04676753782667Q648.222833562586 528.1980742778542 609.2269601100412 567.1939477303989Q570.2310866574965 606.1898211829437 499.66712517193946 606.1898211829437Z" fill="#F26A1B"/><path d="M162.0 469.2 L216.0 372.5 L246.0 409.1 L291.0 303.7" fill="none" stroke="#FFFFFF" stroke-width="22.5" stroke-linejoin="miter" stroke-linecap="butt"/><polygon points="315.0,265.0 255.0,280.0 307.5,361.8" fill="#FFFFFF"/></svg><span style="font-family:'Bahnschrift Condensed','Bahnschrift','Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:1px">LANSTOCK</span>
+  </button>
+
   <div style="flex:1"></div>
 
   <!-- Stock alert bell -->
@@ -3137,6 +3141,162 @@
     <div id="bs-tip"></div>
   </div>
 
+  <!-- LANSTOCK (8 dic 2026): copia de BENSTOCKY con la marca nueva, para despues llevarla a una web solo Chile.
+       Datos: `node publicar.mjs --lanstock` desde Desktop\benstocky (coleccion lanstock, CON salud y belleza).
+       Sin Landing Auto, R-Nuevos, R-Ganadores ni "Los mios": eso es solo de la operacion. -->
+  <div id="section-lanstock" class="section">
+    <style>
+      #section-lanstock{--lst-serie:#F26A1B;--lst-mia:#B7791F}
+      html[data-theme="dark"] #section-lanstock{--lst-serie:#F58A47;--lst-mia:#E5B84D}
+      /* Ocho colores para el grafico de lineas. Orden fijo, validado contra
+         los dos fondos; el 9 y el 10 repiten el 1 y el 2 con linea punteada. */
+      #section-lanstock{--lst-c1:#2a78d6;--lst-c2:#eb6834;--lst-c3:#1baf7a;--lst-c4:#eda100;--lst-c5:#e87ba4;--lst-c6:#008300;--lst-c7:#4a3aa7;--lst-c8:#e34948}
+      html[data-theme="dark"] #section-lanstock{--lst-c1:#3987e5;--lst-c2:#d95926;--lst-c3:#199e70;--lst-c4:#c98500;--lst-c5:#d55181;--lst-c6:#008300;--lst-c7:#9085e9;--lst-c8:#e66767}
+      .lst-ley{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);border-radius:14px;padding:3px 9px;margin:3px 4px 0 0;font-size:10px;font-family:'DM Mono',monospace;color:var(--text);cursor:pointer;max-width:230px}
+      .lst-ley span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .lst-ley.off{opacity:.4;text-decoration:line-through}
+      .lst-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 11px;font-size:11px;font-family:'DM Mono',monospace;cursor:pointer}
+      .lst-btn:disabled{opacity:.4;cursor:default}
+      .lst-mono{font-family:'DM Mono',monospace}
+      .lst-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(20,17,15,.05)}
+      .lst-tile{flex:1;min-width:150px;border-left:4px solid var(--lst-serie)}
+      .lst-tile b{display:block;font-family:'Bahnschrift Condensed','Bahnschrift','Barlow Condensed',sans-serif;font-weight:700;font-size:32px;color:var(--text);line-height:1.2}
+      .lst-tile span{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace}
+      .lst-in{background:var(--surface2);border:1.5px solid var(--border);color:var(--text);padding:7px 9px;border-radius:6px;font-size:12px;font-family:'DM Mono',monospace}
+      .lst-seg{display:inline-flex;border:1.5px solid var(--border);border-radius:8px;overflow:hidden}
+      .lst-seg button{background:var(--surface2);border:none;color:var(--muted);padding:8px 13px;font-size:12px;font-family:'DM Mono',monospace;font-weight:700;cursor:pointer}
+      .lst-seg button.on{background:var(--lst-serie);color:#fff}
+      html[data-theme="dark"] .lst-seg button.on{color:#15171C}
+      .lst-tabla{width:100%;border-collapse:collapse;font-size:12px}
+      .lst-tabla th{text-align:right;font-family:'DM Mono',monospace;font-size:10px;font-weight:400;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+      .lst-tabla th.izq,.lst-tabla td.izq{text-align:left}
+      .lst-tabla td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--border);color:var(--text);font-family:'DM Mono',monospace;font-variant-numeric:tabular-nums;vertical-align:middle}
+      .lst-tabla tr.lst-fila{cursor:pointer}
+      .lst-tabla tr.lst-fila:hover td{background:var(--surface2)}
+      .lst-tag{display:inline-block;font-size:9px;font-family:'DM Mono',monospace;border:1px solid var(--border2);color:var(--muted);border-radius:8px;padding:1px 6px;margin-left:4px}
+      /* Pasar un producto del catalogo a Landing Auto sin copiar el ID a mano. */
+      .lst-la-btn{margin-top:5px;background:var(--surface2);border:1px solid #2B5FB3;color:#2B5FB3;border-radius:7px;padding:3px 9px;font-size:10px;font-family:'DM Mono',monospace;font-weight:700;cursor:pointer;line-height:1.5}
+      .lst-la-btn:hover{background:#2B5FB3;color:#fff}
+      html[data-theme="dark"] .lst-la-btn{border-color:#7FB0F0;color:#7FB0F0}
+      html[data-theme="dark"] .lst-la-btn:hover{background:#7FB0F0;color:#111}
+      .lst-la-btn.vendido{border-color:var(--lst-mia);color:var(--lst-mia)}
+      .lst-la-btn.vendido:hover{background:var(--lst-mia);color:#fff}
+      .lst-la-btn:disabled{cursor:default;opacity:.95}
+      .lst-la-btn.listo,.lst-la-btn.listo:hover{background:transparent;border-color:var(--accent,#1baf7a);color:var(--accent,#1baf7a)}
+      .lst-la-menu{position:absolute;z-index:9999;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:8px;display:flex;flex-direction:column;gap:5px;min-width:186px}
+      .lst-la-menu .tit{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);padding:1px 4px 3px}
+      .lst-la-menu button{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:8px 10px;font-size:12px;font-family:'DM Mono',monospace;font-weight:700;cursor:pointer;text-align:left}
+      .lst-la-menu button:hover{background:#2B5FB3;border-color:#2B5FB3;color:#fff}
+      .lst-hbar{display:grid;grid-template-columns:minmax(70px,34%) 1fr 52px;gap:8px;align-items:center;font-size:11px;font-family:'DM Mono',monospace;color:var(--text);margin:5px 0}
+      .lst-hbar i{display:block;height:10px;border-radius:0 4px 4px 0;background:var(--lst-serie);min-width:2px}
+      .lst-hbar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+      .lst-hbar span:last-child{text-align:right}
+      .ls-hero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#14110f;border-radius:18px;padding:16px 20px;margin-bottom:12px}
+      .ls-marca{font-family:'Bahnschrift Condensed','Bahnschrift','Barlow Condensed',sans-serif;font-weight:700;font-size:42px;letter-spacing:1.5px;color:#F6EBDD;line-height:1}
+      .ls-bajada{font-family:'Bahnschrift Condensed','Bahnschrift','Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:.22em;color:#F26A1B;margin-top:5px}
+      .ls-hero .lst-seg{border-color:#3a322c}
+      .ls-hero .lst-seg button{background:#1f1a17;color:#a89c90}
+      .ls-hero .lst-seg button.on{background:#F26A1B;color:#14110f}
+      .ls-act{background:#1f1a17;border:1px solid #3a322c;color:#F6EBDD;border-radius:8px;padding:8px 13px;font-size:11px;font-family:'DM Mono',monospace;cursor:pointer}
+      .ls-act:hover{border-color:#F26A1B}
+      #lst-tip{position:fixed;z-index:9999;pointer-events:none;background:var(--text);color:var(--bg);font-size:11px;font-family:'DM Mono',monospace;padding:6px 9px;border-radius:6px;display:none;max-width:260px;line-height:1.5;white-space:pre-line}
+    </style>
+    <div style="max-width:1280px;margin:0 auto">
+      <div class="ls-hero">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-188 -230 1061 1061" width="64" height="64" aria-hidden="true" style="display:block;flex:none"><circle cx="342.474552957359" cy="300.0" r="530.3350068775791" fill="#111111"/><path d="M36.72627235213205 600.0V0.0H139.0646492434663V600.0ZM78.81705639614856 600.0V501.7881705639615H295.0481430536451V600.0Z" fill="#FFFFFF"/><path d="M499.66712517193946 606.1898211829437Q452.21182943603844 606.1898211829437 418.5804676753782 588.6519944979368Q384.94910591471796 571.1141678129298 366.9986244841815 538.101788170564Q349.0481430536451 505.0894085281981 349.0481430536451 458.04676753782667V425.85969738651994L450.97386519944973 425.0343878954608V457.22145804676757Q450.97386519944973 479.91746905089406 463.76616231086655 492.9160935350757Q476.55845942228336 505.91471801925724 499.25447042640985 505.91471801925724Q521.5378266850068 505.91471801925724 533.7111416781293 493.1224209078405Q545.8844566712517 480.33012379642366 545.8844566712517 458.04676753782667V405.6396148555708Q545.8844566712517 387.07015130674006 534.949105914718 374.48418156808805Q524.0137551581843 361.89821182943604 505.856946354883 351.78817056396144Q487.7001375515818 341.6781292984869 466.6547455295736 331.36176066024757Q446.43466299862445 321.04539202200823 425.595598349381 308.25309491059147Q404.75653370013754 295.4607977991747 387.63136176066024 277.51031636863826Q370.50618982118294 259.5598349381018 359.9834938101788 233.56258596973865Q349.46079779917466 207.5653370013755 349.46079779917466 170.83906464924348V139.88995873452546Q349.46079779917466 70.56396148555712 388.4566712517194 32.18707015130673Q427.4525447042641 -6.1898211829436605 498.42916093535075 -6.1898211829436605Q567.3425034387895 -6.1898211829436605 606.1320495185694 32.59972489683628Q644.9215955983493 71.38927097661622 644.9215955983493 141.54057771664372V175.37826685006877L542.9958734525446 176.61623108665748V142.36588720770288Q542.9958734525446 119.25722145804679 531.2352132049518 106.2585969738652Q519.474552957359 93.2599724896836 498.42916093535075 93.2599724896836Q476.14580467675376 93.2599724896836 463.97248968363135 105.02063273727646Q451.79917469050895 116.78129298486931 451.79917469050895 137.414030261348V177.44154057771664Q451.79917469050895 198.48693259972487 464.3851444291609 211.898211829436Q476.97111416781286 225.30949105914715 496.9848693259972 235.4195323246217Q516.9986244841815 245.52957359009628 539.2819807427785 257.49656121045393Q558.6767537826685 267.40027510316366 577.8651994497936 278.9546079779917Q597.0536451169188 290.5089408528198 612.9408528198073 307.01513067400276Q628.828060522696 323.5213204951857 638.525447042641 347.8679504814305Q648.222833562586 372.2145804676754 648.222833562586 408.1155433287483V458.04676753782667Q648.222833562586 528.1980742778542 609.2269601100412 567.1939477303989Q570.2310866574965 606.1898211829437 499.66712517193946 606.1898211829437Z" fill="#F26A1B"/><path d="M162.0 469.2 L216.0 372.5 L246.0 409.1 L291.0 303.7" fill="none" stroke="#FFFFFF" stroke-width="22.5" stroke-linejoin="miter" stroke-linecap="butt"/><polygon points="315.0,265.0 255.0,280.0 307.5,361.8" fill="#FFFFFF"/></svg>
+        <div>
+          <div class="ls-marca">LANSTOCK</div>
+          <div class="ls-bajada">ENCUENTRA TU PRODUCTO GANADOR</div>
+        </div>
+        <div style="flex:1"></div>
+        <div class="lst-seg" id="lst-pais">
+          <button type="button" data-v="cl" onclick="lstSetPais('cl')">🇨🇱 Chile</button>
+          <button type="button" data-v="gt" onclick="lstSetPais('gt')" title="Se sigue probando; la web sera solo Chile">🇬🇹 Guatemala · prueba</button>
+        </div>
+        <button class="ls-act" onclick="lstCargar(true)">🔄 Actualizar</button>
+      </div>
+      <div id="lst-info" class="lst-mono" style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:14px"></div>
+
+      <div id="lst-tiles" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"></div>
+
+      <div class="lst-card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px">
+        <div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:170px">
+          <label class="lst-mono" style="font-size:10px;color:var(--muted)">Buscar por ID o nombre</label>
+          <input class="lst-in" id="lst-q" placeholder="96077 o luz solar" oninput="lstFiltrar()">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <label class="lst-mono" style="font-size:10px;color:var(--muted)">Categoría</label>
+          <select class="lst-in" id="lst-cat" onchange="lstFiltrar()"></select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <label class="lst-mono" style="font-size:10px;color:var(--muted)">Proveedor</label>
+          <select class="lst-in" id="lst-prov" onchange="lstFiltrar()" style="max-width:190px"></select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <label class="lst-mono" style="font-size:10px;color:var(--muted)">Costo desde / hasta</label>
+          <div style="display:flex;gap:5px">
+            <input class="lst-in" id="lst-pmin" type="number" placeholder="0" oninput="lstFiltrar()" style="width:84px">
+            <input class="lst-in" id="lst-pmax" type="number" placeholder="∞" oninput="lstFiltrar()" style="width:84px">
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <label class="lst-mono" style="font-size:10px;color:var(--muted)">Stock mínimo</label>
+          <input class="lst-in" id="lst-smin" type="number" value="20" oninput="lstFiltrar()" style="width:84px">
+        </div>
+        <label class="lst-mono" style="font-size:11px;color:var(--text);display:flex;align-items:center;gap:6px;padding-bottom:8px;cursor:pointer">
+          <input type="checkbox" id="lst-sinmasivos" onchange="lstFiltrar()"> Ocultar masivos
+        </label>
+        <div id="lst-tope-caja" style="display:flex;flex-direction:column;gap:3px">
+          <label class="lst-mono" style="font-size:10px;color:var(--muted)" for="lst-tope">Tope venta/día (Para testear)</label>
+          <input class="lst-in" id="lst-tope" type="number" value="40" min="1" oninput="lstFiltrar()" style="width:84px">
+        </div>
+        <button onclick="lstLimpiar()" style="background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:8px 12px;font-size:11px;font-family:'DM Mono',monospace;cursor:pointer">Limpiar</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-bottom:14px">
+        <div class="lst-card"><div class="lst-mono" style="font-size:11px;color:var(--muted);margin-bottom:8px">Unidades por día</div><div id="lst-g-dia"></div></div>
+        <div class="lst-card"><div class="lst-mono" style="font-size:11px;color:var(--muted);margin-bottom:8px">Unidades por categoría (ventana)</div><div id="lst-g-cat"></div></div>
+        <div class="lst-card"><div class="lst-mono" style="font-size:11px;color:var(--muted);margin-bottom:8px">Unidades por proveedor (ventana)</div><div id="lst-g-prov"></div></div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <div class="lst-seg" id="lst-vista">
+          <button type="button" data-v="test" onclick="lstSetVista('test')">🎯 Para testear</button>
+          <button type="button" data-v="brechas" onclick="lstSetVista('brechas')">🧩 Brechas</button>
+          <button type="button" data-v="acel" onclick="lstSetVista('acel')">🚀 Aceleran</button>
+          <button type="button" data-v="top" onclick="lstSetVista('top')">🏆 Más vendidos</button>
+          <button type="button" data-v="const" onclick="lstSetVista('const')">📏 Constantes</button>
+        </div>
+        <div class="lst-seg" id="lst-ventana">
+          <button type="button" data-v="3" onclick="lstSetVentana(3)">3 días</button>
+          <button type="button" data-v="5" onclick="lstSetVentana(5)">5 días</button>
+          <button type="button" data-v="7" onclick="lstSetVentana(7)">7 días</button>
+          <button type="button" data-v="15" onclick="lstSetVentana(15)">15 días</button>
+          <button type="button" data-v="30" onclick="lstSetVentana(30)">30 días</button>
+        </div>
+      </div>
+      <div id="lst-aviso" class="lst-mono" style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:8px"></div>
+      <div class="lst-card" id="lst-top-caja" style="margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <div id="lst-top-titulo" style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;color:var(--text);flex:1;min-width:200px"></div>
+          <select class="lst-in" id="lst-top-rango" onchange="lstTopRango(this.value)" aria-label="Rango del top"></select>
+          <button class="lst-btn" id="lst-top-prev" onclick="lstTopPag(-1)">‹ Anteriores</button>
+          <button class="lst-btn" id="lst-top-next" onclick="lstTopPag(1)">Siguientes ›</button>
+          <button class="lst-btn" id="lst-top-todas" onclick="lstTopTodas()">Ocultar todas</button>
+        </div>
+        <div id="lst-g-top"></div>
+        <div id="lst-top-ley" style="margin-top:6px"></div>
+      </div>
+      <div class="lst-card" id="lst-acel-caja" style="margin-bottom:10px">
+        <div id="lst-acel-titulo" class="lst-mono" style="font-size:11px;color:var(--muted);margin-bottom:8px"></div>
+        <div id="lst-g-acel"></div>
+      </div>
+      <div class="lst-card" style="padding:0;overflow-x:auto"><div id="lst-lista"></div></div>
+      <div id="lst-mas" style="text-align:center;margin:12px 0"></div>
+    </div>
+    <div id="lst-tip"></div>
+  </div>
+
   <div id="section-campanias" class="section">
     <div style="max-width:1100px;margin:0 auto">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap">
@@ -4618,6 +4778,7 @@ function switchSection(s, silent){
   }
   if(s==='landing-auto') initLandingAuto();
   if(s==='benstocky') initBenstocky();
+  if(s==='lanstock') initLanstock();
   if(s==='campanias') initCampanias();
   if(s==='guatemala') initGuatemala();
   // Sección Personal/bkfit removida del nav
@@ -16712,6 +16873,7 @@ const ALL_SECTIONS = [
   {id:'guatemala-pedidos', label:'Guatemala · confirmar pedidos', soloPermiso:true},
   {id:'dropitea',      label:'DROPITEA'},
   {id:'benstocky',     label:'BENSTOCKY'},
+  {id:'lanstock',      label:'LANSTOCK'},
   {id:'calendario',    label:'Calendario'},
 ];
 
@@ -22171,6 +22333,942 @@ function bsRender(){
   _bsTop();
   document.getElementById('bs-aviso').textContent = aviso + ' · ' + filas.length + ' producto' + (filas.length === 1 ? '' : 's') + '.';
   _bsTabla();
+}
+
+// ── LANSTOCK (copia de BENSTOCKY para el producto que se vende; incluye salud y belleza, sin Landing Auto ni R-*) ────────────────────────────────────────────────────────────────
+// Que se esta moviendo en el catalogo de Dropi. La venta no se ve: se infiere
+// de lo que baja el stock entre una foto del catalogo y la siguiente. Las
+// fotos se sacan a mano (la sesion de Dropi dura 4 h) y `publicar.mjs` sube a
+// la coleccion `benstocky` el stock de cada foto; aca se calcula todo lo
+// demas, asi cambiar la ventana no obliga a republicar.
+//
+// Fila publicada: { i:id, n:nombre, pr:proveedor, c:[categorias], p:costo,
+//   ps:sugerido, im:imagen, v:variantes, s:[stock por foto|null],
+//   m:[mis unidades por tramo] }
+
+const LST_DIA = 86400000;
+// Mexico ("mexico/products/...") vive en el mismo CloudFront que Chile.
+const LST_CDN = { cl: 'https://d39ru7awumhhs2.cloudfront.net/', gt: 'https://d2ob47cxeawi8a.cloudfront.net/', mx: 'https://d39ru7awumhhs2.cloudfront.net/' };
+const LST_DROPI = { cl: 'https://app.dropi.cl', gt: 'https://app.dropi.gt' };
+// Mismos umbrales que analizar.mjs.
+const LST_MIN_VENTA = 3, LST_MIN_ACEL = 1.5;
+let _lst = { pais: 'cl', vista: 'test', ventana: 3, datos: {}, limite: 50, abierto: null, filas: [], topPag: 0, ocultas: new Set(), brechasAbiertas: new Set() };
+
+const _lstN = (x, d) => (x == null || isNaN(x)) ? '–' : Number(x).toLocaleString('es-CL', { maximumFractionDigits: d == null ? 0 : d, minimumFractionDigits: d == null ? 0 : d });
+const _lstFecha = (t) => new Date(t).toLocaleDateString('es-CL', { day: '2-digit', month: 'short' });
+const _lstHora = (t) => new Date(t).toLocaleString('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+// Foto del producto en el CDN de Dropi del pais ('' si no tiene).
+function _lstImg(p){ return p && p.im ? LST_CDN[_lst.pais] + encodeURI(p.im) : ''; }
+
+function initLanstock(){
+  const sec = document.getElementById('section-lanstock');
+  if (sec && !sec._lstWired) {
+    sec._lstWired = true;
+    const tip = document.getElementById('lst-tip');
+    sec.addEventListener('mousemove', function(e){
+      const el = e.target.closest && e.target.closest('[data-tip]');
+      if (!el) { tip.style.display = 'none'; tip._de = null; return; }
+      // Solo se rearma al cambiar de elemento: si no, la foto parpadea al mover el mouse.
+      if (tip._de !== el) {
+        tip._de = el;
+        tip.textContent = '';
+        const foto = el.getAttribute('data-img');
+        if (foto) {
+          const im = document.createElement('img');
+          im.src = foto; im.alt = '';
+          im.style.cssText = 'display:block;width:132px;height:132px;object-fit:cover;border-radius:6px;margin-bottom:6px;background:var(--surface2)';
+          im.onerror = function(){ im.remove(); };
+          tip.appendChild(im);
+        }
+        tip.appendChild(document.createTextNode(el.getAttribute('data-tip')));
+      }
+      tip.style.display = 'block';
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      const x = Math.min(e.clientX + 14, window.innerWidth - w - 8);
+      // Con foto el recuadro es alto: si no cabe abajo del cursor, va arriba.
+      const y = (e.clientY + 16 + h > window.innerHeight - 8) ? Math.max(8, e.clientY - h - 12) : e.clientY + 16;
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    });
+    sec.addEventListener('mouseleave', function(){ tip.style.display = 'none'; tip._de = null; });
+  }
+  _lstMarcar();
+  lstCargar(false);
+}
+
+function _lstMarcar(){
+  [['lst-pais', _lst.pais], ['lst-vista', _lst.vista], ['lst-ventana', String(_lst.ventana)]].forEach(function(par){
+    const c = document.getElementById(par[0]);
+    if (c) c.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.getAttribute('data-v') === par[1]));
+  });
+}
+
+function _lstTopReset(){ _lst.topPag = 0; _lst.ocultas = new Set(); }
+function lstSetPais(p){ _lst.pais = p; _lst.abierto = null; _lst.limite = 50; _lstTopReset(); _lstMarcar(); lstCargar(false); }
+function lstSetVista(v){ _lst.vista = v; _lst.abierto = null; _lst.limite = 50; _lstTopReset(); _lstMarcar(); lstRender(); }
+function lstSetVentana(n){ _lst.ventana = n; _lst.abierto = null; _lstTopReset(); _lstMarcar(); lstRender(); }
+function lstFiltrar(){ _lst.limite = 50; _lst.abierto = null; _lstTopReset(); lstRender(); }
+function lstLimpiar(){
+  ['lst-q', 'lst-pmin', 'lst-pmax'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+  ['lst-cat', 'lst-prov'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+  const s = document.getElementById('lst-smin'); if (s) s.value = '20';
+  const m = document.getElementById('lst-sinmasivos'); if (m) m.checked = false;
+  lstFiltrar();
+}
+
+async function lstCargar(forzar){
+  const pais = _lst.pais;
+  const info = document.getElementById('lst-info');
+  if (_lst.datos[pais] && !forzar) { _lstLlenarFiltros(); lstRender(); return; }
+  if (info) info.textContent = 'Cargando…';
+  try {
+    const col = firebase.firestore().collection('lanstock');
+    const ms = await col.doc(pais + '-meta').get();
+    if (!ms.exists) throw new Error('Todavía no hay datos publicados de este país. Corré publicar.mjs.');
+    const meta = JSON.parse(ms.data().json);
+    const partes = await Promise.all(Array.from({ length: meta.trozos }, (_, i) => col.doc(pais + '-' + i).get()));
+    const prods = [];
+    partes.forEach(p => { if (p.exists) JSON.parse(p.data().json).forEach(x => prods.push(x)); });
+    meta.T = meta.fotos.map(f => new Date(f.t).getTime());
+    // Alternativas: productos que resuelven lo mismo que algo que se vende y
+    // que nunca se movieron. Solo las usa la vista Brechas.
+    const partesAlt = await Promise.all(Array.from({ length: meta.trozosAlt || 0 }, (_, i) => col.doc(pais + '-alt-' + i).get()));
+    const alt = [];
+    partesAlt.forEach(p => { if (p.exists) JSON.parse(p.data().json).forEach(x => alt.push(x)); });
+    _lst.datos[pais] = { meta, prods, alt };
+    if (pais !== _lst.pais) return;   // cambio de pais mientras cargaba
+    _lstLlenarFiltros();
+    lstRender();
+  } catch (e) {
+    if (info) info.textContent = '⚠ ' + (e.message || 'No se pudo cargar');
+    ['lst-tiles', 'lst-lista', 'lst-g-dia', 'lst-g-cat', 'lst-g-prov', 'lst-aviso', 'lst-mas', 'lst-g-top', 'lst-top-ley', 'lst-top-titulo', 'lst-g-acel', 'lst-acel-titulo'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+  }
+}
+
+function _lstLlenarFiltros(){
+  const d = _lst.datos[_lst.pais]; if (!d) return;
+  const cuenta = (f) => { const m = new Map(); d.prods.forEach(p => f(p).forEach(k => { if (k) m.set(k, (m.get(k) || 0) + 1); })); return [...m].sort((a, b) => b[1] - a[1]); };
+  const llenar = (id, lista, todos) => {
+    const el = document.getElementById(id); if (!el) return;
+    const prev = el.value;
+    el.innerHTML = '<option value="">' + todos + '</option>' + lista.map(x => '<option value="' + esc(x[0]) + '">' + esc(x[0]) + ' (' + x[1] + ')</option>').join('');
+    el.value = lista.some(x => x[0] === prev) ? prev : '';
+  };
+  llenar('lst-cat', cuenta(p => p.c || []), 'Todas');
+  llenar('lst-prov', cuenta(p => [p.pr]), 'Todos');
+}
+
+// Tramos de un producto: entre fotos consecutivas en que aparece. Lo que se
+// mide son PEDIDOS: Dropi descuenta el stock al crear el pedido y lo devuelve
+// si se cancela. Cada cambio de stock se lee asi (mismas reglas que
+// analizar.mjs; medido el 5 oct 2026 sobre 77.000 comparaciones):
+//   baja normal            -> pedidos
+//   baja de mas de la mitad del stock y de 100 o mas -> el proveedor corrigio
+//                             inventario: el tramo no se mide
+//   subida de hasta 10     -> cancelaciones que devolvieron stock: se RESTAN.
+//                             (el 69% de las subidas son de 1 a 5 unidades;
+//                             antes se trataban como reposicion y se botaba
+//                             el tramo entero)
+//   subida de mas de 10    -> reposicion: el tramo no se mide
+// `r` es el stock reservado para otros vendedores. Lo que baja junto con el
+// reservado lo vendio alguien con stock apartado, no el publico.
+const LST_CANCEL_MAX = 10;
+function _lstTramos(p, T){
+  const tr = [];
+  let prev = -1;
+  for (let i = 0; i < p.s.length; i++) {
+    if (p.s[i] == null) continue;
+    if (prev >= 0) {
+      const dias = Math.max(0.25, (T[i] - T[prev]) / LST_DIA);
+      const baja = p.s[prev] - p.s[i];
+      const reajuste = baja >= 100 && baja >= p.s[prev] * 0.5;
+      const repuso = baja < -LST_CANCEL_MAX;
+      const medible = !reajuste && !repuso;
+      const bajaRes = p.r ? (p.r[prev] || 0) - (p.r[i] || 0) : 0;
+      let mias = 0;
+      if (p.m) for (let k = prev + 1; k <= i; k++) mias += p.m[k] || 0;
+      tr.push({ a: T[prev], b: T[i], dias, reajuste, repuso, mias, s0: p.s[prev], s1: p.s[i],
+        // neto puede ser negativo (solo cancelaciones); venta es lo que se dibuja.
+        neto: medible ? baja : 0,
+        venta: medible ? Math.max(0, baja) : 0,
+        cancel: (medible && baja < 0) ? -baja : 0,
+        res: (medible && baja > 0 && bajaRes > 0) ? Math.min(bajaRes, baja) : 0 });
+    }
+    prev = i;
+  }
+  return tr;
+}
+
+// Unidades y dias cubiertos de los tramos que caen dentro de [desde, hasta].
+function _lstEnVentana(tr, desde, hasta){
+  let u = 0, dias = 0, mias = 0, res = 0, cancel = 0, reajuste = false, repuso = false, n = 0, todos = true;
+  let med = 0, con = 0, mayor = 0;   // tramos medidos, con venta, y el tramo mas grande
+  tr.forEach(t => {
+    const ov = Math.min(t.b, hasta) - Math.max(t.a, desde);
+    if (ov <= 0) return;
+    const frac = ov / (t.b - t.a);
+    // Un tramo en que repuso stock o hubo reajuste no es "cero ventas": no se
+    // sabe cuanto vendio, asi que no suma dias. Contarlo como cero hacia
+    // aparecer acelerando x138 a lo que venia de una reposicion.
+    u += t.neto * frac; mias += t.mias * frac; res += t.res * frac; cancel += t.cancel * frac; n++;
+    if (!t.repuso && !t.reajuste) dias += ov / LST_DIA;
+    if (t.reajuste) reajuste = true;
+    if (t.repuso) repuso = true;
+    if (t.neto <= 0) todos = false;
+    if (!t.repuso && !t.reajuste) { med++; if (t.neto > 0) { con++; mayor = Math.max(mayor, t.neto * frac); } }
+  });
+  // Mas cancelaciones que pedidos en la ventana: no es venta negativa, es cero.
+  // `res` nunca puede superar lo vendido neto: las cancelaciones ya lo bajaron.
+  return { u: Math.max(0, u), dias, mias, res: Math.min(res, Math.max(0, u)), cancel, reajuste, repuso, n, todos, med, con, mayor };
+}
+
+// Dias calendario (hora local) que cubren las fotos. Los graficos van por DIA
+// y no por foto: con varias fotos el mismo dia, una barra por foto repetia la
+// fecha ("07-oct" dos veces) y no se podian comparar entre si.
+function _lstDiasCal(T){
+  const dias = [];
+  const ini = new Date(T[0]); ini.setHours(0, 0, 0, 0);
+  for (let a = ini.getTime(); a < T[T.length - 1]; ) {
+    const sig = new Date(a); sig.setDate(sig.getDate() + 1);
+    dias.push({ a, b: sig.getTime(), k: _lstFecha(a) });
+    a = sig.getTime();
+  }
+  return dias;
+}
+
+// Lo de un producto en cada dia calendario. `cob` es la parte del dia que de
+// verdad quedo medida; con menos de 4 horas el dia no se dibuja (un par de
+// unidades en una hora se leeria como decenas por dia). `v` es el ritmo del
+// dia: lo vendido llevado a 24 horas, para que un dia a medias sea comparable.
+function _lstPorDia(tr, dias){
+  return dias.map(dd => {
+    const q = _lstEnVentana(tr, dd.a, dd.b);
+    const medible = q.dias >= 4 / 24;
+    return { a: dd.a, b: dd.b, k: dd.k, u: q.u, cob: q.dias, medible, v: medible ? q.u / q.dias : 0,
+      cancel: q.cancel, res: q.res, mias: q.mias, repuso: q.repuso, reajuste: q.reajuste };
+  });
+}
+
+function _lstCalcular(){
+  const d = _lst.datos[_lst.pais];
+  const T = d.meta.T, fin = T[T.length - 1], N = _lst.ventana * LST_DIA;
+  if (!d.dias) d.dias = _lstDiasCal(T);
+  const out = d.prods.map(p => {
+    const tr = _lstTramos(p, T);
+    const rec = _lstEnVentana(tr, fin - N, fin);
+    const ant = _lstEnVentana(tr, fin - 2 * N, fin - N);
+    const vRec = rec.dias > 0 ? rec.u / rec.dias : 0;
+    // Con menos de un dia medido antes de la ventana no hay con que comparar.
+    const vAnt = ant.dias >= 1 ? ant.u / ant.dias : null;
+    const dia = _lstPorDia(tr, d.dias);
+    // Constancia por dias y no por fotos: en cuantos dias de la ventana vendio.
+    const dv = dia.filter(q => q.b > fin - N && q.medible);
+    rec.med = dv.length;
+    rec.con = dv.filter(q => q.u > 0).length;
+    rec.mayor = dv.reduce((a, q) => Math.max(a, q.u), 0);
+    return {
+      p, tr, dia, rec, vRec, vAnt,
+      acel: vAnt == null ? null : vRec / Math.max(vAnt, 0.5),
+      // `stock` es lo que se puede vender: el total menos lo reservado para
+      // otros. El roscador 129440 mostraba 63 y eran las 63 reservadas.
+      stockTotal: p.s[p.s.length - 1],
+      reservado: p.r ? (p.r[p.r.length - 1] || 0) : 0,
+      stock: p.s[p.s.length - 1] == null ? null : Math.max(0, p.s[p.s.length - 1] - (p.r ? (p.r[p.r.length - 1] || 0) : 0)),
+      miasTotal: tr.reduce((a, t) => a + t.mias, 0),
+    };
+  });
+  // "Ya lo venden todos": el 2% que mas vendio en la ventana.
+  const orden = out.map(x => x.rec.u).filter(u => u > 0).sort((a, b) => b - a);
+  const corte = orden.length ? orden[Math.floor(orden.length * 0.02)] : Infinity;
+  out.forEach(x => { x.masivo = x.rec.u > 0 && x.rec.u >= corte; });
+  return out;
+}
+
+function _lstPasaFiltros(x){
+  const g = (id) => { const e = document.getElementById(id); return e ? e.value : ''; };
+  const q = g('lst-q').trim().toLowerCase();
+  if (q && !(String(x.p.i) === q || String(x.p.n || '').toLowerCase().includes(q) || String(x.p.i).startsWith(q))) return false;
+  const cat = g('lst-cat'); if (cat && !(x.p.c || []).includes(cat)) return false;
+  const prov = g('lst-prov'); if (prov && x.p.pr !== prov) return false;
+  const pmin = parseFloat(g('lst-pmin')), pmax = parseFloat(g('lst-pmax'));
+  if (!isNaN(pmin) && !(x.p.p >= pmin)) return false;
+  if (!isNaN(pmax) && !(x.p.p <= pmax)) return false;
+  // Lo propio se muestra aunque este sin stock: es justo lo que hay que ver.
+  if (_lst.vista !== 'mias') {
+    const smin = parseFloat(g('lst-smin'));
+    if (!isNaN(smin) && !(x.stock >= smin)) return false;
+    const sm = document.getElementById('lst-sinmasivos');
+    if (sm && sm.checked && x.masivo) return false;
+  }
+  return true;
+}
+
+function _lstHBars(id, items, vacio){
+  const el = document.getElementById(id); if (!el) return;
+  if (!items.length) { el.innerHTML = '<div class="lst-mono" style="font-size:11px;color:var(--muted)">' + (vacio || 'Sin datos') + '</div>'; return; }
+  const max = Math.max.apply(null, items.map(x => x.v)) || 1;
+  el.innerHTML = items.map(x => '<div class="lst-hbar" data-tip="' + esc(x.k + '\n' + _lstN(x.v) + ' unidades') + '"><span>' + esc(x.k) + '</span><div><i style="width:' + Math.max(1, x.v / max * 100) + '%"></i></div><span>' + _lstN(x.v) + '</span></div>').join('');
+}
+
+// Barras verticales en SVG. items: [{ k: etiqueta, v: valor, tip }]
+function _lstBarras(items, alto, color){
+  if (!items.length) return '<div class="lst-mono" style="font-size:11px;color:var(--muted)">Hacen falta dos fotos para medir</div>';
+  const W = 320, H = alto || 130, pl = 34, pb = 20, pt = 8, pr = 6;
+  const max = Math.max.apply(null, items.map(x => x.v)) || 1;
+  const paso = (W - pl - pr) / items.length, bw = Math.min(24, paso * 0.62);
+  const y = (v) => pt + (H - pt - pb) * (1 - v / max);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img">';
+  [0, 0.5, 1].forEach(f => {
+    const yy = y(max * f);
+    s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--border)" stroke-width="1"/>'
+       + '<text x="' + (pl - 5) + '" y="' + (yy + 3) + '" text-anchor="end" font-size="9" font-family="DM Mono,monospace" fill="var(--muted)">' + _lstN(max * f) + '</text>';
+  });
+  const cada = Math.ceil(items.length / 8);
+  items.forEach((x, i) => {
+    const cx = pl + paso * i + paso / 2, yy = y(x.v), h = Math.max(1, H - pb - yy);
+    s += '<g data-tip="' + esc(x.tip || (x.k + '\n' + _lstN(x.v, 1))) + '">'
+       + '<rect x="' + (cx - paso / 2) + '" y="' + pt + '" width="' + paso + '" height="' + (H - pt - pb) + '" fill="transparent"/>'
+       + '<path d="M' + (cx - bw / 2) + ' ' + (H - pb) + ' v' + (-(h - Math.min(3, h))) + ' q0 ' + (-Math.min(3, h)) + ' ' + Math.min(3, bw / 2) + ' ' + (-Math.min(3, h)) + ' h' + (bw - 2 * Math.min(3, bw / 2)) + ' q' + Math.min(3, bw / 2) + ' 0 ' + Math.min(3, bw / 2) + ' ' + Math.min(3, h) + ' v' + (h - Math.min(3, h)) + ' z" fill="' + (color || 'var(--lst-serie)') + '"/></g>';
+    if (i % cada === 0) s += '<text x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" font-family="DM Mono,monospace" fill="var(--muted)">' + esc(x.k) + '</text>';
+  });
+  return s + '</svg>';
+}
+
+function _lstLinea(puntos, alto){
+  if (puntos.length < 2) return '';
+  const W = 320, H = alto || 130, pl = 40, pb = 20, pt = 10, pr = 10;
+  const vs = puntos.map(p => p.v), max = Math.max.apply(null, vs), min = Math.min(0, Math.min.apply(null, vs));
+  const x = (i) => pl + (W - pl - pr) * (i / (puntos.length - 1));
+  const y = (v) => pt + (H - pt - pb) * (1 - (v - min) / ((max - min) || 1));
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img">';
+  [0, 0.5, 1].forEach(f => {
+    const v = min + (max - min) * f, yy = y(v);
+    s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--border)" stroke-width="1"/>'
+       + '<text x="' + (pl - 5) + '" y="' + (yy + 3) + '" text-anchor="end" font-size="9" font-family="DM Mono,monospace" fill="var(--muted)">' + _lstN(v) + '</text>';
+  });
+  s += '<polyline fill="none" stroke="var(--lst-serie)" stroke-width="2" stroke-linejoin="round" points="' + puntos.map((p, i) => x(i) + ',' + y(p.v)).join(' ') + '"/>';
+  const cada = Math.ceil(puntos.length / 6);
+  puntos.forEach((p, i) => {
+    s += '<g data-tip="' + esc(p.k + '\nStock ' + _lstN(p.v)) + '"><circle cx="' + x(i) + '" cy="' + y(p.v) + '" r="11" fill="transparent"/>'
+       + '<circle cx="' + x(i) + '" cy="' + y(p.v) + '" r="4" fill="var(--lst-serie)" stroke="var(--surface)" stroke-width="2"/></g>';
+    if (i % cada === 0) s += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" font-family="DM Mono,monospace" fill="var(--muted)">' + esc(p.k) + '</text>';
+  });
+  return s + '</svg>';
+}
+
+function _lstDetalle(x){
+  const d = _lst.datos[_lst.pais], T = d.meta.T;
+  const stock = [];
+  x.p.s.forEach((v, i) => { if (v != null) stock.push({ k: _lstHora(T[i]), v }); });
+  const ventas = x.dia.filter(q => q.cob > 0).map(q => ({ k: q.k, v: q.v,
+    tip: q.k + '\n' + (q.medible ? _lstN(q.v, 1) + ' por día (' + _lstN(q.u) + ' unidades en ' + _lstN(q.cob * 24) + ' h medidas)' : 'Menos de 4 horas medidas: no se dibuja')
+      + (q.mias ? '\nMías: ' + _lstN(q.mias) : '') + (q.reajuste ? '\nHubo un reajuste de inventario' : '') + (q.repuso ? '\nRepuso stock' : '') + (q.cancel ? '\nCancelados: ' + _lstN(q.cancel) : '') + (q.res ? '\nCon stock reservado: ' + _lstN(q.res) : '') }));
+  const slug = String(x.p.n || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const notas = [];
+  if (x.tr.some(t => t.reajuste)) notas.push('Hubo un reajuste de inventario (baja de más de la mitad del stock en un tramo): ese tramo no se cuenta como venta.');
+  if (x.tr.some(t => t.repuso)) notas.push('Repuso stock en algún tramo (subida de más de ' + LST_CANCEL_MAX + ' unidades): ahí no se puede medir cuánto vendió y el tramo no cuenta.');
+  if (x.rec.cancel > 0) notas.push(_lstN(x.rec.cancel) + ' unidades volvieron al stock en la ventana (pedidos cancelados): ya están restadas.');
+  if (x.rec.res > 0) notas.push(_lstN(x.rec.res) + ' de las ' + _lstN(x.rec.u) + ' unidades de la ventana salieron de stock reservado para otro vendedor.');
+  if (x.reservado) notas.push('Stock total ' + _lstN(x.stockTotal) + ', de los cuales ' + _lstN(x.reservado) + ' están reservados: disponibles para ti ' + _lstN(x.stock) + '.');
+  if (x.p.v) notas.push('Producto con ' + x.p.v + ' variantes: el stock es la suma de todas.');
+  const foto = _lstImg(x.p);
+  return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:12px 8px;text-align:left">'
+    + (foto ? '<div><a href="' + esc(foto) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + esc(foto) + '" alt="" style="display:block;width:100%;max-width:240px;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--surface)" onerror="this.parentNode.parentNode.remove()"></a></div>' : '')
+    + '<div><div class="lst-mono" style="font-size:10px;color:var(--muted);margin-bottom:6px">Stock en cada foto</div>' + (_lstLinea(stock) || '<div class="lst-mono" style="font-size:11px;color:var(--muted)">Una sola foto</div>') + '</div>'
+    + '<div><div class="lst-mono" style="font-size:10px;color:var(--muted);margin-bottom:6px">Unidades por día</div>' + _lstBarras(ventas) + '</div>'
+    + '<div class="lst-mono" style="font-size:11px;color:var(--muted);line-height:1.7">'
+    +   '<div style="color:var(--text);font-weight:700;margin-bottom:4px">' + esc(x.p.n) + '</div>'
+    +   'ID ' + x.p.i + ' · ' + esc(x.p.pr || 'sin proveedor') + '<br>' + esc((x.p.c || []).join(' / ')) + '<br>'
+    +   'Costo ' + _lstN(x.p.p) + ' · sugerido ' + _lstN(x.p.ps) + '<br>'
+    +   (x.miasTotal ? 'Mías en el período: ' + _lstN(x.miasTotal) + '<br>' : '')
+    +   ((x.p.d && (d.meta.dolores || {})[x.p.d]) ? 'Resuelve: ' + esc(d.meta.dolores[x.p.d]) + ' · <a href="#" onclick="lstVerBrecha(' + "'" + x.p.d + "'" + ');return false" style="color:var(--lst-serie)">ver otros que resuelven lo mismo</a><br>' : '')
+    +   '<a href="' + LST_DROPI[_lst.pais] + '/dashboard/product-details/' + x.p.i + '/' + slug + '" target="_blank" rel="noopener" style="color:var(--lst-serie)">Abrir en Dropi ↗</a>'
+    +   (notas.length ? '<div style="margin-top:8px">' + notas.map(n => '• ' + esc(n)).join('<br>') + '</div>' : '')
+    + '</div></div>';
+}
+
+// Desde el grafico: abre la ficha del producto en la tabla y baja hasta ella.
+// Si el producto esta mas abajo de lo que la tabla muestra, se alarga.
+function lstIr(id){
+  const pos = _lst.filas.findIndex(x => x.p.i === id);
+  if (pos < 0) return;
+  if (pos >= _lst.limite) _lst.limite = Math.ceil((pos + 1) / 50) * 50;
+  _lst.abierto = id;
+  _lstTabla();
+  const fila = document.getElementById('lst-fila-' + id);
+  if (!fila) return;
+  // A mano y no con scrollIntoView: la barra de arriba es fija y taparia la fila.
+  window.scrollTo(0, window.scrollY + fila.getBoundingClientRect().top - 120);
+  // Marca breve para que se vea cual es entre las demas filas.
+  fila.style.outline = '2px solid var(--lst-serie)';
+  setTimeout(() => { fila.style.outline = ''; }, 1800);
+}
+function lstAbrir(id){ _lst.abierto = (_lst.abierto === id) ? null : id; _lstTabla(); }
+function lstMas(){ _lst.limite += 50; _lstTabla(); }
+
+// ── De BENSTOCKY a Landing Auto ──────────────────────────────────────────────
+// El catalogo es donde se ve que producto empieza a moverse, y hasta ahora
+// para pedirlo habia que copiar el ID a mano en Landing Auto. Este boton lo
+// hace de una: elige el sello y crea el pedido, con el pais de la vista.
+// El sello se pregunta SIEMPRE porque define el nx1 de Releasit y la chapa de
+// la hero, y no se puede deducir del costo.
+function _lstCerrarMenuLA(){
+  const m = document.getElementById('lst-la-menu');
+  if (m) m.remove();
+  document.removeEventListener('click', _lstCerrarMenuLA, true);
+}
+
+function lstALanding(ev, dropiId){
+  ev.stopPropagation();
+  ev.preventDefault();
+  _lstCerrarMenuLA();
+  const r = ev.currentTarget.getBoundingClientRect();
+  const m = document.createElement('div');
+  m.id = 'lst-la-menu';
+  m.className = 'lst-la-menu';
+  m.innerHTML = '<div class="tit">Sello de la oferta</div>'
+    + [['45', '45% OFF'], ['2x1', '2x1'], ['3x1', '3x1'], ['', 'Sin sello']]
+        .map(function(o){ return '<button type="button" data-sello="' + o[0] + '">' + o[1] + '</button>'; }).join('');
+  m.style.left = Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - 200) + 'px';
+  m.style.top = (r.bottom + window.scrollY + 5) + 'px';
+  m.addEventListener('click', function(e){
+    const b = e.target.closest('button[data-sello]');
+    if (!b) return;
+    e.stopPropagation();
+    const sello = b.dataset.sello;
+    _lstCerrarMenuLA();
+    lstCrearPedidoLA(dropiId, sello);
+  });
+  document.body.appendChild(m);
+  // En captura, para que cerrar no dependa de que el click llegue al body.
+  setTimeout(function(){ document.addEventListener('click', _lstCerrarMenuLA, true); }, 0);
+}
+
+// Crea el pedido SIN sacarlo de BENSTOCKY: la gracia es ir marcando varios
+// mientras se revisa el catalogo. Toda la confirmacion va por toast y por el
+// propio boton, que queda en "Pedido creado".
+//
+// Por debajo usa el mismo panel de Landing Auto (oculto) en vez de repetir el
+// armado del documento: asi no se desincroniza con laCrearPedido, que ademas
+// crea el producto en Shopify cuando todavia no existe.
+const _lstPedidos = new Set();
+
+function _lstBoton(dropiId){ return document.querySelector('.lst-la-btn[data-pid="' + dropiId + '"]'); }
+
+async function lstCrearPedidoLA(dropiId, sello){
+  const pais = { gt: 'gt', mx: 'mx' }[_lst.pais] || 'chile';
+  const btn = _lstBoton(dropiId);
+  const inId = document.getElementById('la-dropi');
+  const inSe = document.getElementById('la-sello');
+  if (!inId) { showToast('No encontré el panel de Landing Auto', '⚠️', 'error'); return; }
+  const fallo = (msg) => {
+    showToast(msg, '⚠️', 'error');
+    if (btn) { btn.disabled = false; btn.textContent = '🛰️ Landing Auto'; }
+  };
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Creando…'; }
+
+  if (typeof laSetPais === 'function') laSetPais(pais);
+  inId.value = String(dropiId);
+  // Limpia el producto anterior: sin esto laBuscarProducto se salta la
+  // consulta cuando el ID o el pais coinciden con la busqueda de antes.
+  if (typeof laIdCambio === 'function') laIdCambio();
+  if (inSe) inSe.value = sello || '';
+
+  try {
+    await laBuscarProducto();
+  } catch (e) {
+    fallo('No pude buscar el producto: ' + (e.message || 'error'));
+    return;
+  }
+  // Si no lo encontro, el panel pide nombre y foto a mano. Ahi si hay que ir
+  // a la seccion: un pedido sin foto de referencia no sirve para buscar los
+  // videos, y la foto solo se puede cargar desde el formulario.
+  if (!_laProducto) { fallo('No pude leer el producto. Revisá el ID ' + dropiId + '.'); return; }
+  if (!_laProducto.encontrado) {
+    fallo('El ID ' + dropiId + ' no está en ' + bkPaisInfo(pais).nombre + '. Te abro el panel para cargarlo a mano.');
+    switchSection('landing-auto');
+    return;
+  }
+
+  if (inSe) inSe.value = sello || '';
+  try {
+    await laCrearPedido();
+  } catch (e) {
+    fallo('No pude crear el pedido: ' + (e.message || 'error'));
+    return;
+  }
+  // laCrearPedido vacia el ID solo cuando el documento quedo escrito; si sigue
+  // ahi es que se cayo y el error ya esta en el estado del panel.
+  if (String(inId.value || '').trim()) {
+    fallo('No se creó el pedido de ' + dropiId + '. Abrí Landing Auto para ver por qué.');
+    return;
+  }
+  _lstPedidos.add(dropiId);
+  if (btn) { btn.disabled = true; btn.textContent = '✅ Pedido creado'; btn.classList.add('listo'); }
+  showToast('Pedido creado' + (sello ? ' con sello ' + sello : ' sin sello') + ' · seguí marcando', '🛰️', 'success');
+}
+
+// ── R-Nuevos / R-Ganadores ───────────────────────────────────────────────────
+// Productos que ya tienen landing: en vez de hacerlos de cero se reusan sus
+// videos. El boton deja el encargo en bkdrop_replicas; lo ejecuta la sesion local (cual
+// es el producto, que videos van) lo corre despues la sesion local.
+const _lstReplicas = new Set();
+
+// Los IDs de Dropi que ya tienen landing en la tienda de cada pais: esos
+// muestran los botones R y no Landing Auto, para no pedir dos veces lo mismo.
+const _lstConLanding = {};
+
+// Nombres de lo que ya tengo publicado en las 3 tiendas, para reconocer el mismo
+// producto con otro ID: otro proveedor u otro pais.
+const _lstNombresMios = {};
+
+function _lstPalabras(txt){
+  const fuera = new Set(['con', 'para', 'por', 'los', 'las', 'del', 'una', 'uno', 'off', 'unidades', 'unidad', 'pack', 'kit', 'set']);
+  const pal = String(txt || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/)
+    .filter(function(w){ return w.length >= 3 && !/\d/.test(w) && !fuera.has(w); })
+    .map(function(w){ return w.replace(/s$/, ''); });
+  return new Set(pal);
+}
+
+function _lstCargarLanding(pais){
+  _lstConLanding[pais] = new Set();
+  fetch('/.netlify/functions/shopify-products?dropi_ids=1&tenant=' + bkPaisInfo(pais).codigo)
+    .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status)); return j; }); })
+    .then(function(j){
+      _lstConLanding[pais] = new Set(j.ids);
+      _lstNombresMios[pais] = (j.nombres || []).map(_lstPalabras).filter(function(p){ return p.size >= 2; });
+      _lstTabla();
+    })
+    .catch(function(e){
+      delete _lstConLanding[pais];
+      showToast('No pude saber qué productos ya tienen landing: ' + (e.message || 'error'), '⚠️', 'error');
+    });
+}
+
+function _lstTieneLanding(dropiId){
+  ['cl', 'gt', 'mx'].forEach(function(pais){ if (!_lstConLanding[pais]) _lstCargarLanding(pais); });
+  return _lstConLanding[_lst.pais].has(String(dropiId));
+}
+
+// Sin landing en este ID, pero ya vendido: tiene ventas mias, o su nombre calza
+// con algo que ya publique (al menos 60% de las palabras en comun).
+function _lstYaVendido(x){
+  if (x.miasTotal > 0) return true;
+  const yo = _lstPalabras(x.p.n);
+  if (yo.size < 2) return false;
+  return Object.keys(_lstNombresMios).some(function(pais){
+    return _lstNombresMios[pais].some(function(otro){
+      let comun = 0;
+      yo.forEach(function(w){ if (otro.has(w)) comun++; });
+      return comun >= 2 && comun / (yo.size + otro.size - comun) >= 0.6;
+    });
+  });
+}
+
+function _lstBotonesR(p){
+  return [['nuevos', 'R-Nuevos', 'Busca 3 videos nuevos para testear y los deja en la sección Videos'],
+          ['ganadores', 'R-Ganadores', 'Deja en la sección Videos los 3 videos que más vendieron']].map(function(o){
+    return _lstReplicas.has(_lst.pais + ':' + o[0] + ':' + p.i)
+      ? ' <button type="button" class="lst-la-btn listo" disabled>✅ ' + o[1] + '</button>'
+      : ' <button type="button" class="lst-la-btn" onclick="lstPedirReplica(event,' + p.i + ',\'' + o[0] + '\')" data-tip="' + esc(o[2]) + '">' + o[1] + '</button>';
+  }).join('');
+}
+
+async function lstPedirReplica(ev, dropiId, tipo){
+  ev.stopPropagation();
+  ev.preventDefault();
+  const btn = ev.currentTarget;
+  const texto = btn.textContent;
+  const fila = _lst.filas.find(function(x){ return x.p.i === dropiId; });
+  const prod = fila ? fila.p : {};
+  btn.disabled = true;
+  btn.textContent = '⏳';
+  try {
+    await firebase.firestore().collection('bkdrop_replicas').add({
+      tipo: tipo,
+      pais: bkPaisInfo(_lst.pais).codigo,
+      dropiId: dropiId,
+      nombre: prod.n || '',
+      proveedor: prod.pr || '',
+      foto: prod.im ? LST_CDN[_lst.pais] + prod.im : '',
+      estado: 'pedido',
+      creadoPor: (typeof currentUser !== 'undefined' ? currentUser : '') || '',
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    _lstReplicas.add(_lst.pais + ':' + tipo + ':' + dropiId);
+    btn.textContent = '✅ ' + texto;
+    btn.classList.add('listo');
+    showToast(texto + ' pedido', '🎞️', 'success');
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = texto;
+    showToast('No pude crear ' + texto + ': ' + (e.message || 'error'), '⚠️', 'error');
+  }
+}
+
+function _lstTabla(){
+  const el = document.getElementById('lst-lista'); if (!el) return;
+  const filas = _lst.filas;
+  if (!filas.length) { el.innerHTML = '<div class="lst-mono" style="padding:22px;font-size:12px;color:var(--muted);text-align:center">Nada pasa los filtros en esta vista.</div>'; document.getElementById('lst-mas').innerHTML = ''; return; }
+  const mias = _lst.vista === 'mias';
+  let h = '<table class="lst-tabla"><thead><tr><th class="izq">#</th><th class="izq" colspan="2">Producto</th><th>Costo</th><th>Stock<br>disp.</th>'
+    + '<th>Unidades<br>(ventana)</th><th>Por día</th><th>Por día<br>antes</th><th>Acel.</th>' + (mias ? '<th>Mi parte</th>' : '') + '<th class="izq">Días</th></tr></thead><tbody>';
+  filas.slice(0, _lst.limite).forEach((x, i) => {
+    const dd = x.dia.filter(q => q.medible).slice(-14);
+    const maxv = Math.max.apply(null, dd.map(q => q.v).concat([0.01]));
+    const spark = '<span style="display:inline-flex;align-items:flex-end;gap:2px;height:22px">' + dd.map(q => '<i style="display:block;width:5px;border-radius:2px 2px 0 0;background:var(--lst-serie);height:' + Math.max(1, q.v / maxv * 22) + 'px" data-tip="' + esc(q.k + '\n' + _lstN(q.v, 1) + ' por día') + '"></i>').join('') + '</span>';
+    const img = x.p.im ? '<img loading="lazy" src="' + LST_CDN[_lst.pais] + encodeURI(x.p.im) + '" style="width:38px;height:38px;object-fit:cover;border-radius:6px;display:block;background:var(--surface2)" onerror="this.style.visibility=\'hidden\'">' : '';
+    const parte = (x.rec.u > 0 && x.rec.mias > 0) ? Math.round(x.rec.mias / x.rec.u * 100) + '%' : '–';
+    h += '<tr class="lst-fila" id="lst-fila-' + x.p.i + '" onclick="lstAbrir(' + x.p.i + ')"><td class="izq" style="color:var(--muted)">' + (i + 1) + '</td><td class="izq" style="width:46px">' + img + '</td>'
+      + '<td class="izq" style="max-width:320px"><div style="font-family:\'DM Sans\',sans-serif;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(x.p.n) + '</div>'
+      + (_lst.vista === 'test' ? '<div style="font-size:10px;color:var(--text)">De ' + _lstN(x.vAnt, 1) + ' a ' + _lstN(x.vRec, 1) + ' por día · vendió en ' + x.rec.con + ' de ' + x.rec.med + ' días</div>' : '')
+      + '<div style="font-size:10px;color:var(--muted)">' + x.p.i + ' · ' + esc(x.p.pr || '') + (x.masivo ? '<span class="lst-tag">masivo</span>' : '') + (x.rec.repuso ? '<span class="lst-tag">repuso</span>' : '') + ((x.rec.u > 0 && x.rec.res / x.rec.u >= 0.5) ? '<span class="lst-tag" data-tip="' + esc('La mayor parte de lo vendido salió de stock reservado para un vendedor') + '">reservado</span>' : '') + (x.rec.reajuste ? '<span class="lst-tag">reajuste</span>' : '') + '</div>'
+      + '</td>'
+      + '<td>' + _lstN(x.p.p) + '</td><td' + (x.reservado ? ' data-tip="' + esc('Total ' + _lstN(x.stockTotal) + ' · reservado para otros ' + _lstN(x.reservado)) + '"' : '') + '>' + _lstN(x.stock) + '</td><td>' + _lstN(x.rec.u) + '</td><td>' + _lstN(x.vRec, 1) + '</td><td>' + (x.vAnt == null ? '–' : _lstN(x.vAnt, 1)) + '</td>'
+      + '<td>' + (x.acel == null ? '–' : '×' + _lstN(x.acel, 1)) + '</td>' + (mias ? '<td>' + parte + '</td>' : '') + '<td class="izq">' + spark + '</td></tr>';
+    if (_lst.abierto === x.p.i) h += '<tr><td colspan="' + (mias ? 11 : 10) + '" style="background:var(--surface2)">' + _lstDetalle(x) + '</td></tr>';
+  });
+  el.innerHTML = h + '</tbody></table>';
+  const mas = document.getElementById('lst-mas');
+  mas.innerHTML = filas.length > _lst.limite
+    ? '<button onclick="lstMas()" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 16px;font-size:11px;font-family:\'DM Mono\',monospace;cursor:pointer">Ver 50 más (' + (filas.length - _lst.limite) + ' restantes)</button>' : '';
+}
+
+// ── Top 10 en lineas ─────────────────────────────────────────────────────────
+// Los diez primeros de la vista actual (ya filtrada), una linea por producto:
+// unidades por dia en cada tramo entre fotos. El color lo da la posicion en la
+// pagina y no cambia al ocultar otros. Un tramo con reposicion o reajuste no
+// se dibuja como cero: corta la linea, porque ahi no se sabe cuanto vendio.
+// Las lineas van rectas a proposito: suavizarlas dibuja subidas que no pasaron.
+function lstTopPag(d){ _lst.topPag = Math.max(0, _lst.topPag + d); _lst.ocultas = new Set(); _lstTop(); }
+function lstTopRango(v){ _lst.topPag = Math.max(0, parseInt(v, 10) || 0); _lst.ocultas = new Set(); _lstTop(); }
+function lstTopToggle(id){ if (_lst.ocultas.has(id)) _lst.ocultas.delete(id); else _lst.ocultas.add(id); _lstTop(); }
+function lstTopTodas(){
+  const lista = _lst.filas.slice(_lst.topPag * 10, _lst.topPag * 10 + 10);
+  _lst.ocultas = (_lst.ocultas.size >= lista.length) ? new Set() : new Set(lista.map(x => x.p.i));
+  _lstTop();
+}
+
+function _lstTop(){
+  const el = document.getElementById('lst-g-top'); if (!el) return;
+  const d = _lst.datos[_lst.pais]; if (!d) return;
+  const T = d.meta.T;
+  const maxPag = Math.max(0, Math.ceil(_lst.filas.length / 10) - 1);
+  if (_lst.topPag > maxPag) _lst.topPag = maxPag;
+  const ini = _lst.topPag * 10;
+  const lista = _lst.filas.slice(ini, ini + 10);
+  const nombreVista = { test: 'Para testear', brechas: 'Brechas', acel: 'Aceleran', top: 'Más vendidos', const: 'Constantes', mias: 'Los míos' }[_lst.vista];
+  document.getElementById('lst-top-titulo').textContent = lista.length
+    ? 'Top ' + (ini + 1) + '–' + (ini + lista.length) + ' · ' + nombreVista + ' · unidades por día' : 'Top · ' + nombreVista;
+  // Rangos de a diez, como en Stocky: 1-10, 11-20, 21-30... hasta donde llegue la vista.
+  const rango = document.getElementById('lst-top-rango');
+  if (rango) {
+    let ops = '';
+    for (let k = 0; k <= maxPag; k++) ops += '<option value="' + k + '">Top ' + (k * 10 + 1) + '–' + Math.min(_lst.filas.length, k * 10 + 10) + '</option>';
+    rango.innerHTML = ops || '<option value="0">Top 1–10</option>';
+    rango.value = String(_lst.topPag);
+    rango.disabled = !lista.length;
+  }
+  document.getElementById('lst-top-prev').disabled = _lst.topPag === 0;
+  document.getElementById('lst-top-next').disabled = _lst.topPag >= maxPag;
+  const btnTodas = document.getElementById('lst-top-todas');
+  btnTodas.textContent = (lista.length && _lst.ocultas.size >= lista.length) ? 'Mostrar todas' : 'Ocultar todas';
+  btnTodas.disabled = !lista.length;
+
+  const ley = document.getElementById('lst-top-ley');
+  if (!lista.length || T.length < 2) {
+    el.innerHTML = '<div class="lst-mono" style="font-size:11px;color:var(--muted);padding:18px 0">' + (T.length < 2 ? 'Hacen falta dos fotos para dibujar.' : 'Nada que mostrar en esta vista.') + '</div>';
+    ley.innerHTML = ''; _lstAcelBars([]); return;
+  }
+
+  const dias = d.dias || _lstDiasCal(T);
+  const series = lista.map((x, i) => {
+    const segs = []; let seg = [];
+    x.dia.forEach((q, di) => {
+      if (!q.medible) { if (seg.length) segs.push(seg); seg = []; return; }
+      seg.push({ t: di, v: q.v, q });
+    });
+    if (seg.length) segs.push(seg);
+    return { x, i, id: x.p.i, color: 'var(--lst-c' + (i % 8 + 1) + ')', dash: i >= 8, segs, oculta: _lst.ocultas.has(x.p.i) };
+  });
+  const visibles = series.filter(s => !s.oculta);
+
+  const W = 1000, H = 300, pl = 44, pr = 14, pt = 12, pb = 26;
+  // El eje X son los dias calendario, repartidos parejo.
+  const xDe = (di) => dias.length < 2 ? (pl + (W - pl - pr) / 2) : pl + (W - pl - pr) * di / (dias.length - 1);
+  let max = 0;
+  visibles.forEach(s => s.segs.forEach(g => g.forEach(p => { if (p.v > max) max = p.v; })));
+  // Tope redondo: 1, 2 o 5 por una potencia de 10.
+  const paso = (() => { const b = Math.pow(10, Math.floor(Math.log10(Math.max(max, 1) / 4))); const r = Math.max(max, 1) / 4 / b; return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 5 ? 5 : 10) * b; })();
+  const tope = Math.max(paso, Math.ceil(max / paso) * paso);
+  const yDe = (v) => pt + (H - pt - pb) * (1 - v / tope);
+  const corto = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img" aria-label="Unidades por día de los productos del top">';
+  for (let v = 0; v <= tope + 1e-9; v += paso) {
+    const yy = yDe(v);
+    s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--border)" stroke-width="1"/>'
+       + '<text x="' + (pl - 6) + '" y="' + (yy + 3) + '" text-anchor="end" font-size="10" font-family="DM Mono,monospace" fill="var(--muted)">' + _lstN(v) + '</text>';
+  }
+  const cada = Math.ceil(dias.length / 12);
+  dias.forEach((dd, di) => {
+    if (di % cada === 0 || di === dias.length - 1) s += '<text x="' + xDe(di) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" font-family="DM Mono,monospace" fill="var(--muted)">' + esc(dd.k) + '</text>';
+  });
+
+  // Una franja por dia: al pasar el mouse lista todas las series de ese dia.
+  dias.forEach((dd, di) => {
+    const x = xDe(di);
+    const izq = di > 0 ? (xDe(di - 1) + x) / 2 : pl, der = di < dias.length - 1 ? (x + xDe(di + 1)) / 2 : W - pr;
+    const filasTip = [];
+    visibles.forEach(sr => sr.segs.forEach(g => g.forEach(p => { if (p.t === di) filasTip.push([p.v, '#' + (ini + sr.i + 1) + ' ' + corto(sr.x.p.n, 26)]); })));
+    filasTip.sort((a, b) => b[0] - a[0]);
+    const tip = dd.k + (filasTip.length ? '\n' + filasTip.map(f => _lstN(f[0], 1) + ' · ' + f[1]).join('\n') : '\nSin datos medibles');
+    s += '<rect x="' + izq + '" y="' + pt + '" width="' + Math.max(1, der - izq) + '" height="' + (H - pt - pb) + '" fill="transparent" data-tip="' + esc(tip) + '"/>';
+  });
+
+  visibles.forEach(sr => {
+    sr.segs.forEach(g => {
+      if (g.length > 1) s += '<path d="' + g.map((p, k) => (k ? 'L' : 'M') + xDe(p.t).toFixed(1) + ' ' + yDe(p.v).toFixed(1)).join(' ') + '" fill="none" stroke="' + sr.color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' + (sr.dash ? ' stroke-dasharray="6 4"' : '') + ' pointer-events="none"/>'
+        // La linea mide 2 px: esta franja invisible de 14 es la que se puede tocar.
+        + '<path d="' + g.map((p, k) => (k ? 'L' : 'M') + xDe(p.t).toFixed(1) + ' ' + yDe(p.v).toFixed(1)).join(' ') + '" fill="none" stroke="transparent" stroke-width="14" style="cursor:pointer" onclick="lstIr(' + sr.id + ')" data-img="' + esc(_lstImg(sr.x.p)) + '" data-tip="' + esc('#' + (ini + sr.i + 1) + ' ' + sr.x.p.n + '\nClic para ver su ficha') + '"/>';
+    });
+  });
+  visibles.forEach(sr => {
+    sr.segs.forEach(g => g.forEach(p => {
+      const tip = '#' + (ini + sr.i + 1) + ' ' + sr.x.p.n + '\n' + p.q.k + '\n' + _lstN(p.v, 1) + ' por día (' + _lstN(p.q.u) + ' unidades en ' + _lstN(p.q.cob * 24) + ' h medidas)';
+      s += '<circle cx="' + xDe(p.t).toFixed(1) + '" cy="' + yDe(p.v).toFixed(1) + '" r="4" fill="' + sr.color + '" stroke="var(--surface)" stroke-width="2" style="cursor:pointer" onclick="lstIr(' + sr.id + ')" data-img="' + esc(_lstImg(sr.x.p)) + '" data-tip="' + esc(tip + '\nClic para ver su ficha') + '"/>';
+    }));
+  });
+  el.innerHTML = s + '</svg>';
+
+  ley.innerHTML = series.map(sr =>
+    '<button type="button" class="lst-ley' + (sr.oculta ? ' off' : '') + '" onclick="lstTopToggle(' + sr.id + ')" data-img="' + esc(_lstImg(sr.x.p)) + '" data-tip="' + esc(sr.x.p.n + '\nID ' + sr.id + ' · ' + (sr.x.p.pr || '')) + '">'
+    + '<svg width="18" height="8" style="flex:none"><line x1="1" x2="17" y1="4" y2="4" stroke="' + sr.color + '" stroke-width="3" stroke-linecap="round"' + (sr.dash ? ' stroke-dasharray="4 3"' : '') + '/></svg>'
+    + '<span>#' + (ini + sr.i + 1) + ' ' + esc(corto(sr.x.p.n, 30)) + '</span></button>').join('');
+
+  _lstAcelBars(series);
+}
+
+// "Valor de crecimiento": cuanto mas vende cada uno del top frente a la
+// ventana anterior. Si todavia no hay historia para comparar, muestra las
+// unidades por dia y lo dice.
+function _lstAcelBars(series){
+  const el = document.getElementById('lst-g-acel'), tit = document.getElementById('lst-acel-titulo');
+  if (!el) return;
+  if (!series.length) { el.innerHTML = ''; tit.textContent = ''; return; }
+  const conAcel = series.some(s => s.x.acel != null);
+  tit.textContent = conAcel
+    ? 'Crecimiento del top: venta por día de la ventana frente a la ventana anterior'
+    : 'Unidades por día del top (todavía sin ventana anterior para comparar)';
+  const val = (s) => conAcel ? (s.x.acel == null ? 0 : s.x.acel) : s.x.vRec;
+  const max = Math.max.apply(null, series.map(val)) || 1;
+  el.innerHTML = series.map(s => {
+    const v = val(s);
+    const txt = conAcel ? (s.x.acel == null ? '–' : '×' + _lstN(v, 1)) : _lstN(v, 1);
+    const tip = s.x.p.n + '\nAhora ' + _lstN(s.x.vRec, 1) + ' por día' + (s.x.vAnt == null ? '' : '\nAntes ' + _lstN(s.x.vAnt, 1) + ' por día');
+    return '<div class="lst-hbar" style="grid-template-columns:minmax(90px,30%) 1fr 58px;' + (s.oculta ? 'opacity:.4;' : '') + 'cursor:pointer" onclick="lstIr(' + s.id + ')" data-img="' + esc(_lstImg(s.x.p)) + '" data-tip="' + esc(tip + '\nClic para ver su ficha') + '">'
+      + '<span style="color:var(--text)">#' + (_lst.topPag * 10 + s.i + 1) + ' ' + esc(s.x.p.n) + '</span>'
+      + '<div><i style="width:' + Math.max(1, v / max * 100) + '%;background:' + s.color + '"></i></div><span>' + txt + '</span></div>';
+  }).join('');
+}
+
+// ── Brechas ──────────────────────────────────────────────────────────────────
+// Un "dolor" (ver dolores.mjs) con demanda probada: algo de ese grupo se vende
+// fuerte o viene acelerando. Al lado, los productos del catalogo que resuelven
+// lo mismo y que no vende nadie. La apuesta es que parte de esa demanda se
+// puede llevar a un producto sin competencia.
+//
+// Se ordena por lo que mas vende, porque asi lo pidio Benjamin: la brecha se
+// mira "en consideracion con los que mas estan vendiendo y acelerando".
+function _lstLinkDropi(id, nombre){
+  const slug = String(nombre || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]+/g, ' ').trim().replace(/ +/g, '-');
+  return LST_DROPI[_lst.pais] + '/dashboard/product-details/' + id + '/' + slug;
+}
+function lstBrechaMas(id){ if (_lst.brechasAbiertas.has(id)) _lst.brechasAbiertas.delete(id); else _lst.brechasAbiertas.add(id); lstRender(); }
+// Desde una brecha: abre la ficha completa de un producto que si se vende.
+function lstVerProducto(id){
+  const q = document.getElementById('lst-q'), sm = document.getElementById('lst-smin');
+  if (q) q.value = String(id);
+  if (sm) sm.value = '0';
+  _lst.vista = 'top'; _lst.limite = 50; _lstTopReset(); _lstMarcar(); lstRender();
+  lstIr(id);
+}
+// Desde la ficha de un producto: salta a la brecha de su dolor.
+function lstVerBrecha(dolor){
+  const q = document.getElementById('lst-q'); if (q) q.value = '';
+  _lst.vista = 'brechas'; _lst.abierto = null; _lstMarcar(); lstRender();
+  const c = document.getElementById('lst-brecha-' + dolor);
+  if (c) window.scrollTo(0, window.scrollY + c.getBoundingClientRect().top - 120);
+}
+
+function _lstBrechas(todo){
+  const d = _lst.datos[_lst.pais];
+  const nombres = d.meta.dolores || {};
+  const g = (id) => { const e = document.getElementById(id); return e ? e.value : ''; };
+  const q = g('lst-q').trim().toLowerCase();
+  const pmin = parseFloat(g('lst-pmin')), pmax = parseFloat(g('lst-pmax')), smin = parseFloat(g('lst-smin'));
+  const pasaAlt = (a) => (isNaN(pmin) || a.p >= pmin) && (isNaN(pmax) || a.p <= pmax) && (isNaN(smin) || a.s >= smin);
+
+  const grupos = new Map();
+  const grupo = (id) => { if (!grupos.has(id)) grupos.set(id, { id, nombre: nombres[id] || id, lideres: [], quietos: [], v: 0, vAnt: 0, hayAnt: false }); return grupos.get(id); };
+  todo.forEach(x => {
+    if (!x.p.d) return;
+    const gr = grupo(x.p.d);
+    gr.v += x.vRec;
+    if (x.vAnt != null) { gr.vAnt += x.vAnt; gr.hayAnt = true; }
+    if (x.vRec >= 1) gr.lideres.push(x);
+    // Se movio alguna vez pero hoy casi no vende: tambien es brecha.
+    else if (x.vRec < 0.5 && x.stock >= 30 && !x.miasTotal && pasaAlt({ p: x.p.p, s: x.stock })) gr.quietos.push({ i: x.p.i, n: x.p.n, pr: x.p.pr, p: x.p.p, ps: x.p.ps, im: x.p.im, s: x.stock, casi: true });
+  });
+  (d.alt || []).forEach(a => { if (grupos.has(a.d) && pasaAlt(a)) grupos.get(a.d).quietos.push(a); });
+
+  let lista = [...grupos.values()].filter(gr => gr.quietos.length && gr.lideres.some(x => x.vRec >= 5));
+  if (q) lista = lista.filter(gr => gr.nombre.toLowerCase().includes(q) || gr.lideres.some(x => String(x.p.i) === q || String(x.p.n).toLowerCase().includes(q)) || gr.quietos.some(a => String(a.i) === q || String(a.n).toLowerCase().includes(q)));
+  lista.sort((a, b) => b.v - a.v);
+
+  const el = document.getElementById('lst-lista');
+  document.getElementById('lst-mas').innerHTML = '';
+  document.getElementById('lst-aviso').textContent = 'Dolores donde ya hay algo vendiéndose (5 o más por día), con productos que resuelven lo mismo y que nadie vende. Ordenados por lo que más vende. Los filtros de costo y stock aplican a las alternativas. · ' + lista.length + ' dolor' + (lista.length === 1 ? '' : 'es') + '.';
+  if (!lista.length) { el.innerHTML = '<div class="lst-mono" style="padding:22px;font-size:12px;color:var(--muted);text-align:center">' + ((d.alt || []).length ? 'Ninguna brecha pasa los filtros.' : 'Todavía no hay alternativas publicadas. Corre guardar-foto.bat.') + '</div>'; return; }
+
+  const foto = (im) => im ? '<img loading="lazy" src="' + LST_CDN[_lst.pais] + encodeURI(im) + '" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:6px;flex:none;background:var(--surface2)" onerror="this.style.visibility=' + "'hidden'" + '">' : '<span style="width:40px;height:40px;flex:none"></span>';
+  const fila = 'display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)';
+  const rot = 'font-size:10px;font-family:' + "'DM Mono'" + ',monospace;color:var(--muted);letter-spacing:.04em;margin-bottom:4px';
+
+  // Palabras con contenido de un nombre, para saber si una alternativa es el
+  // MISMO producto que algo que ya se vende (otro proveedor u otro pack) o una
+  // forma DISTINTA de resolver el dolor. Las distintas son la brecha de verdad
+  // y van primero.
+  const VACIAS = new Set('para con pack unidades unidad unid combo promo oferta nuevo nueva premium mini inalambrico inalambrica electrico electrica recargable portatil multiuso multifuncional profesional original'.split(' '));
+  const palabras = (n) => new Set(String(n || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]+/g, ' ').split(/ +/).filter(w => w.length > 3 && !VACIAS.has(w)));
+
+  el.innerHTML = '<div style="padding:12px">' + lista.map(gr => {
+    gr.lideres.sort((a, b) => b.vRec - a.vRec);
+    const delLider = gr.lideres.slice(0, 8).map(x => palabras(x.p.n));
+    gr.quietos.forEach(a => {
+      const w = palabras(a.n);
+      // Igual = comparte dos palabras con algo que se vende, o comparte una y
+      // esa es la mitad o mas de su nombre ("Antena para TV HD" es una antena).
+      a.igual = delLider.some(L => { let c = 0; w.forEach(k => { if (L.has(k)) c++; }); return c >= 2 || (c >= 1 && c / Math.max(1, w.size) >= 0.5); });
+    });
+    gr.quietos.sort((a, b) => (a.igual ? 1 : 0) - (b.igual ? 1 : 0) || b.s - a.s);
+    const distintas = gr.quietos.filter(a => !a.igual).length;
+    const abierta = _lst.brechasAbiertas.has(gr.id);
+    const crece = gr.hayAnt ? gr.v / Math.max(gr.vAnt, 0.5) : null;
+    const lid = gr.lideres.slice(0, abierta ? 12 : 4).map(x =>
+      '<div style="' + fila + ';cursor:pointer" onclick="lstVerProducto(' + x.p.i + ')" data-img="' + esc(_lstImg(x.p)) + '" data-tip="' + esc(x.p.n + '\nClic para ver su ficha') + '">' + foto(x.p.im)
+      + '<div style="min-width:0;flex:1"><div style="font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(x.p.n) + '</div>'
+      + '<div class="lst-mono" style="font-size:10px;color:var(--muted)">' + x.p.i + ' · ' + esc(x.p.pr || '') + '</div></div>'
+      + '<div class="lst-mono" style="font-size:12px;color:var(--text);text-align:right;white-space:nowrap">' + _lstN(x.vRec, 1) + ' por día' + (x.acel != null && x.acel >= LST_MIN_ACEL ? '<div style="font-size:10px;color:var(--muted)">acelera ×' + _lstN(x.acel, 1) + '</div>' : '') + '</div></div>').join('');
+    const qui = gr.quietos.slice(0, abierta ? 60 : 5).map(a =>
+      '<div style="' + fila + '" data-img="' + esc(a.im ? LST_CDN[_lst.pais] + encodeURI(a.im) : '') + '" data-tip="' + esc(a.n + (a.casi ? '\nSe movió alguna vez, hoy casi no vende' : '\nSin ninguna venta desde que medimos')) + '">' + foto(a.im)
+      + '<div style="min-width:0;flex:1"><div style="font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(a.n) + '</div>'
+      + '<div class="lst-mono" style="font-size:10px;color:var(--muted)">' + a.i + ' · ' + esc(a.pr || '') + ' · costo ' + _lstN(a.p) + ' · stock ' + _lstN(a.s) + '<span class="lst-tag">' + (a.igual ? 'mismo producto' : 'otra solución') + '</span></div></div>'
+      + '<a href="' + esc(_lstLinkDropi(a.i, a.n)) + '" target="_blank" rel="noopener" class="lst-mono" style="font-size:11px;color:var(--lst-serie);white-space:nowrap">Dropi ↗</a></div>').join('');
+    const hayMas = gr.lideres.length > 4 || gr.quietos.length > 5;
+    return '<div class="lst-card" id="lst-brecha-' + gr.id + '" style="margin-bottom:10px">'
+      + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">'
+      +   '<div style="font-family:' + "'Montserrat'" + ',sans-serif;font-weight:800;font-size:15px;color:var(--text)">' + esc(gr.nombre) + '</div>'
+      +   '<div class="lst-mono" style="font-size:11px;color:var(--muted)">' + _lstN(gr.v) + ' unidades por día entre ' + gr.lideres.length + ' producto' + (gr.lideres.length === 1 ? '' : 's')
+      +     (crece != null ? ' · antes ' + _lstN(gr.vAnt) + ' (×' + _lstN(crece, 1) + ')' : '') + '</div>'
+      + '</div>'
+      + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:10px">'
+      +   '<div><div style="' + rot + '">LO QUE SE ESTÁ VENDIENDO</div>' + lid + '</div>'
+      +   '<div><div style="' + rot + '">RESUELVEN LO MISMO Y NADIE LOS VENDE (' + distintas + ' DISTINTOS, ' + (gr.quietos.length - distintas) + ' IGUALES)</div>' + qui + '</div>'
+      + '</div>'
+      + (hayMas ? '<div style="margin-top:10px"><button class="lst-btn" onclick="lstBrechaMas(' + "'" + gr.id + "'" + ')">' + (abierta ? 'Ver menos' : 'Ver todos') + '</button></div>' : '')
+      + '</div>';
+  }).join('') + '</div>';
+}
+
+function lstRender(){
+  const d = _lst.datos[_lst.pais]; if (!d) return;
+  const meta = d.meta, T = meta.T, fin = T[T.length - 1];
+  const diasHist = (fin - T[0]) / LST_DIA;
+  const todo = _lstCalcular();
+  const base = todo.filter(_lstPasaFiltros);
+
+  const info = document.getElementById('lst-info');
+  if (info) info.innerHTML = meta.fotos.length + ' foto' + (meta.fotos.length === 1 ? '' : 's') + ' del catálogo · de ' + _lstHora(T[0]) + ' a ' + _lstHora(fin)
+    + ' (' + _lstN(diasHist, 1) + ' días)<br>Catálogo de ' + _lstN(meta.catalogo) + ' productos · ' + _lstN(meta.fuera) + ' fuera por salud y belleza · ' + _lstN(meta.publicados) + ' con movimiento. La venta se infiere de la baja de stock entre fotos.';
+
+  // Candidatos: mismos criterios que la vista "Aceleran".
+  const esCand = (x) => x.acel != null && x.vRec >= LST_MIN_VENTA && x.acel >= LST_MIN_ACEL && !x.rec.reajuste;
+  const hayAntes = todo.some(x => x.vAnt != null);
+  const vendidas = base.reduce((a, x) => a + x.rec.u, 0);
+  const diasVent = Math.min(_lst.ventana, Math.max(diasHist, 0.01));
+  const tiles = [
+    [_lstN(base.filter(x => x.rec.u > 0).length), 'productos con venta en la ventana'],
+    [_lstN(vendidas / diasVent), 'unidades por día (lo filtrado)'],
+    [hayAntes ? _lstN(base.filter(esCand).length) : '–', hayAntes ? 'aceleran (≥' + LST_MIN_VENTA + '/día y ×' + LST_MIN_ACEL + ')' : 'aceleran: falta historia'],
+    
+  ];
+  document.getElementById('lst-tiles').innerHTML = tiles.map(t => '<div class="lst-card lst-tile"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>').join('');
+
+  // Unidades por dia calendario sobre lo filtrado: una barra por dia, aunque
+  // ese dia tenga varias fotos. `cob` es la parte del dia entre la primera y
+  // la ultima foto; un dia a medias se lleva a 24 horas para poder compararlo.
+  const porTramo = [];
+  d.dias.forEach((dd, di) => {
+    const cob = Math.max(0, Math.min(dd.b, fin) - Math.max(dd.a, T[0])) / LST_DIA;
+    if (cob < 4 / 24) return;
+    let u = 0;
+    base.forEach(x => { u += x.dia[di].u; });
+    porTramo.push({ k: dd.k, v: u / cob, tip: dd.k + '\n' + _lstN(u / cob) + ' por día' + (cob < 0.98 ? '\n(' + _lstN(u) + ' unidades en ' + _lstN(cob * 24) + ' h medidas)' : '') });
+  });
+  document.getElementById('lst-g-dia').innerHTML = _lstBarras(porTramo);
+
+  // Un producto con varias categorias cuenta en la primera, para no duplicar.
+  const agrupa = (f) => { const m = new Map(); base.forEach(x => { if (x.rec.u > 0) { const k = f(x) || 'Sin dato'; m.set(k, (m.get(k) || 0) + x.rec.u); } }); return [...m].map(a => ({ k: a[0], v: a[1] })).sort((a, b) => b.v - a.v).slice(0, 8); };
+  _lstHBars('lst-g-cat', agrupa(x => (x.p.c || [])[0]), 'Sin ventas en la ventana');
+  _lstHBars('lst-g-prov', agrupa(x => x.p.pr), 'Sin ventas en la ventana');
+
+  let filas, aviso = '';
+  const topeEl = document.getElementById('lst-tope-caja');
+  if (topeEl) topeEl.style.display = _lst.vista === 'test' ? 'flex' : 'none';
+  ['lst-top-caja', 'lst-acel-caja'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = _lst.vista === 'brechas' ? 'none' : ''; });
+  if (_lst.vista === 'brechas') { _lst.filas = []; _lstBrechas(todo); return; }
+  if (_lst.vista === 'test') {
+    // Ventana de oportunidad: algo que EMPIEZA a venderse y todavia no esta
+    // lleno de competencia. Se queda afuera lo que ya vende muy fuerte (tope
+    // por dia, ajustable; 40 lo fijo Benjamin el 6 oct 2026: sobre eso no
+    // vale la pena meterse), lo que
+    // vendio en un solo tramo (una compra grande no es demanda), lo que se
+    // vende con stock reservado de otro, lo propio y lo que no tiene stock
+    // para probar. Ordena por constancia y despues por cuanto crecio.
+    const tope = Math.max(1, parseFloat((document.getElementById('lst-tope') || {}).value) || 40);
+    const pasa = (x) => x.acel != null && x.vRec >= LST_MIN_VENTA && x.vRec <= tope && x.acel >= LST_MIN_ACEL
+      && !x.rec.reajuste && x.stock >= 30 && !x.miasTotal
+      && x.rec.con >= 2 && x.rec.mayor <= x.rec.u * 0.7
+      && !(x.rec.u > 0 && x.rec.res / x.rec.u >= 0.5);
+    const puntos = (x) => (x.rec.con / Math.max(1, x.rec.med)) * Math.min(x.acel, 8);
+    filas = base.filter(pasa).sort((a, b) => puntos(b) - puntos(a) || b.vRec - a.vRec);
+    const muyFuertes = base.filter(x => x.vRec > tope).length;
+    aviso = hayAntes
+      ? 'Empiezan a venderse y todavía no están saturados: entre ' + LST_MIN_VENTA + ' y ' + _lstN(tope) + ' por día, creciendo al menos ×' + LST_MIN_ACEL + ', con venta en 2 o más días, 30 o más disponibles, y que no vendes tú. Fuera por vender demasiado fuerte: ' + muyFuertes + '.'
+      : '⚠ Todavía no hay historia para comparar con ventana de ' + _lst.ventana + ' días.';
+  } else if (_lst.vista === 'acel') {
+    if (hayAntes) {
+      filas = base.filter(x => esCand(x)).sort((a, b) => (b.vRec - b.vAnt) * Math.min(b.acel, 5) - (a.vRec - a.vAnt) * Math.min(a.acel, 5));
+      aviso = 'Venden ' + LST_MIN_VENTA + ' o más por día en los últimos ' + _lst.ventana + ' días, y eso es al menos ×' + LST_MIN_ACEL + ' de lo que vendían en los ' + _lst.ventana + ' días anteriores.';
+    } else {
+      filas = base.filter(x => x.vRec >= LST_MIN_VENTA && !x.rec.reajuste).sort((a, b) => b.vRec - a.vRec);
+      aviso = '⚠ Todavía no se puede medir aceleración con ventana de ' + _lst.ventana + ' días: hay ' + _lstN(diasHist, 1) + ' días de historia y hacen falta más de ' + (_lst.ventana + 1) + '. Por ahora esto es solo lo que más se mueve.';
+    }
+  } else if (_lst.vista === 'top') {
+    filas = base.filter(x => x.rec.u > 0).sort((a, b) => b.rec.u - a.rec.u);
+    aviso = 'Los que más unidades movieron en los últimos ' + _lst.ventana + ' días.';
+  } else if (_lst.vista === 'const') {
+    filas = base.filter(x => x.rec.med >= 3 && x.rec.con === x.rec.med && !x.rec.reajuste).sort((a, b) => b.vRec - a.vRec);
+    aviso = 'Vendieron todos los días de la ventana (mínimo 3 días medidos).';
+  } else {
+    filas = base.filter(x => x.miasTotal > 0).sort((a, b) => b.rec.mias - a.rec.mias);
+    aviso = 'Mis ventas de Shopify al lado de lo que bajó el stock en Dropi. "Mi parte" es cuánto de ese movimiento soy yo. Si es más de 100%, Dropi todavía no descontó algún pedido.';
+  }
+  _lst.filas = filas;
+  _lstTop();
+  document.getElementById('lst-aviso').textContent = aviso + ' · ' + filas.length + ' producto' + (filas.length === 1 ? '' : 's') + '.';
+  _lstTabla();
 }
 
 function initLandingAuto(){
@@ -29023,6 +30121,22 @@ function onCrossCostReset(key){
     renderCrossKpis(_crossLastData);
   }
 }
+
+// ── ARRANQUE: inicializar la seccion que ya viene activa en el HTML ──────────
+// initReportes() solo se llamaba desde switchSection(), pero #section-reportes
+// arranca con class="section active": al abrir la app nadie la inicializaba y
+// los dos campos de fecha quedaban en blanco (y el reporte sin cargar). Solo
+// se arreglaba yendo a otra seccion y volviendo.
+(function initSeccionActiva(){
+  function run(){
+    var activa = document.querySelector('.section.active');
+    if (!activa) return;
+    var id = (activa.id || '').replace(/^section-/, '');
+    if (id === 'reportes' && typeof initReportes === 'function') initReportes();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
 </script>
 </body>
 </html>
